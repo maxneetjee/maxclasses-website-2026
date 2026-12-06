@@ -540,3 +540,210 @@ ul { padding: 0; margin: 0; list-style: none; }
   main, .site-footer { padding-bottom: 72px; }
   body { padding-bottom: 64px; }
 }
+
+/* ========= Ladakh landing page theme ========= */
+:root {
+  --ladakh-wood: #C58B4A;
+  --ladakh-wood-deep: #8B5A2B;
+  --ladakh-plaster: #FAF3E3;
+  --ladakh-sage: #E6E1C8;
+  --ladakh-sky: #4A7EA3;
+  --ladakh-rust: #8B3A2A;
+}
+.ladakh-hero {
+  position: relative;
+  padding: 96px 0 72px;
+  background:
+    linear-gradient(180deg, var(--ladakh-plaster) 0%, #fff 100%),
+    radial-gradient(circle at 20% 10%, rgba(74,126,163,.12), transparent 50%);
+  overflow: hidden;
+}
+.ladakh-hero::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 14px;
+  background: var(--ladakh-wood);
+  background-image:
+    repeating-linear-gradient(90deg,
+      var(--ladakh-wood-deep) 0 4px,
+      var(--ladakh-wood) 4px 20px);
+}
+.ladakh-hero::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 28px;
+  background:
+    repeating-linear-gradient(90deg,
+      var(--ladakh-wood) 0 2px, transparent 2px 16px),
+    repeating-linear-gradient(90deg,
+      var(--ladakh-wood-deep) 8px 10px, transparent 10px 20px);
+  opacity: .5;
+}
+.ladakh-hero__inner { position: relative; z-index: 2; }
+.ladakh-greeting {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--display); font-weight: 700; font-size: .92rem;
+  background: #fff; color: var(--ladakh-wood-deep);
+  padding: 8px 18px; border-radius: 999px;
+  border: 1.5px solid var(--ladakh-wood);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 20px;
+}
+.ladakh-greeting__dot { width: 6px; height: 6px; background: var(--ladakh-rust); border-radius: 50%; }
+.ladakh-hero h1 { font-size: clamp(2rem, 5vw, 3.4rem); margin-bottom: 18px; }
+.ladakh-hero h1 .hl-wood {
+  color: var(--ladakh-wood-deep);
+  background: linear-gradient(180deg, transparent 60%, rgba(197,139,74,.25) 60%);
+  padding: 0 4px;
+}
+.ladakh-hero__lede { font-size: 1.12rem; max-width: 660px; color: #3a4a5c; margin-bottom: 28px; }
+.ladakh-hero__cta { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn--ladakh {
+  background: var(--ladakh-wood); color: #fff; border: none;
+  padding: 14px 24px; border-radius: 10px; font-weight: 700; font-family: var(--display);
+  font-size: 1rem; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+  box-shadow: 0 4px 14px rgba(139,90,43,.25);
+  transition: transform .15s, box-shadow .15s;
+}
+.btn--ladakh:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(139,90,43,.35); }
+.btn--ladakh-ghost {
+  background: #fff; color: var(--ladakh-wood-deep); border: 2px solid var(--ladakh-wood);
+}
+
+/* lattice divider (geometric pattern inspired by Ladakhi window frames) */
+.ladakh-divider {
+  height: 42px; margin: 0;
+  background-color: var(--ladakh-plaster);
+  background-image:
+    linear-gradient(135deg, var(--ladakh-wood) 25%, transparent 25%),
+    linear-gradient(225deg, var(--ladakh-wood) 25%, transparent 25%),
+    linear-gradient(315deg, var(--ladakh-wood) 25%, transparent 25%),
+    linear-gradient(45deg,  var(--ladakh-wood) 25%, transparent 25%);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 0, 12px -12px, 0 -12px;
+  opacity: .35;
+  border-top: 2px solid var(--ladakh-wood-deep);
+  border-bottom: 2px solid var(--ladakh-wood-deep);
+}
+
+.section--ladakh { background: var(--ladakh-plaster); padding: 72px 0; }
+.section--ladakh-dark { background: #2A1D14; color: #F5EBD6; padding: 72px 0; }
+.section--ladakh-dark h2, .section--ladakh-dark h3 { color: #F5EBD6; }
+.section--ladakh-dark p { color: #D9C8A6; }
+
+/* worries grid — "what Ladakhi parents actually ask" */
+.worry-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 36px; }
+.worry-card {
+  background: #fff; border-radius: var(--radius-lg); padding: 28px;
+  border-top: 4px solid var(--ladakh-wood);
+  box-shadow: var(--shadow-sm);
+  position: relative;
+}
+.worry-card__num {
+  position: absolute; top: -18px; left: 24px;
+  width: 38px; height: 38px; background: var(--ladakh-wood-deep); color: #fff;
+  border-radius: 50%; display: grid; place-items: center;
+  font-family: var(--display); font-weight: 700;
+}
+.worry-card h3 { margin-top: 12px; font-size: 1.15rem; }
+.worry-card p { color: #4a5a6c; margin: 0; font-size: .97rem; }
+@media (max-width: 900px) { .worry-grid { grid-template-columns: 1fr; } }
+
+/* district strip */
+.district-strip { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 24px; }
+.district-pill {
+  background: #fff; color: var(--navy); padding: 10px 18px; border-radius: 999px;
+  border: 1.5px solid var(--ladakh-wood); font-weight: 600; font-size: .95rem;
+  box-shadow: var(--shadow-sm);
+}
+
+/* alumni voice block */
+.alumni-voice {
+  background: #fff; max-width: 780px; margin: 36px auto 0;
+  padding: 32px 36px; border-radius: var(--radius-lg);
+  border-left: 6px solid var(--ladakh-wood);
+  box-shadow: var(--shadow-md);
+  position: relative;
+}
+.alumni-voice::before {
+  content: "\201C"; position: absolute; top: -8px; left: 18px;
+  font-family: Georgia, serif; font-size: 4rem; color: var(--ladakh-wood);
+  line-height: 1;
+}
+.alumni-voice p { font-size: 1.1rem; line-height: 1.7; color: #2a3a4c; margin: 0 0 16px; font-style: italic; }
+.alumni-voice__by { font-family: var(--display); font-weight: 600; color: var(--ladakh-wood-deep); font-size: .95rem; font-style: normal; }
+.alumni-voice__placeholder {
+  background: rgba(197,139,74,.08); color: var(--ladakh-wood-deep);
+  padding: 10px 16px; border-radius: 8px; font-size: .88rem; margin-top: 16px;
+  display: inline-block;
+}
+
+/* Ladakh banner on homepage */
+.ladakh-banner {
+  background: linear-gradient(90deg, var(--ladakh-wood-deep) 0%, var(--ladakh-wood) 100%);
+  color: #fff; padding: 12px 0; text-align: center;
+  border-bottom: 2px solid var(--ladakh-wood-deep);
+}
+.ladakh-banner a { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.ladakh-banner__dot { display: inline-block; margin: 0 10px; opacity: .6; }
+
+/* =========================================================================
+   Ladakhi carved-wood cornice strip — Variant B (faithful replica + brand)
+   ========================================================================= */
+.lcornice {
+  position: relative; width: 100%; height: 88px; overflow: hidden;
+  background:
+    repeating-linear-gradient(90deg, rgba(60,30,10,.05) 0 1px, transparent 1px 9px),
+    linear-gradient(180deg, #6d3e1a 0%, #a66637 30%, #a66637 70%, #6d3e1a 100%);
+  box-shadow:
+    0 1px 0 rgba(0,0,0,.15), 0 3px 8px rgba(0,0,0,.22),
+    inset 0 1px 0 rgba(236,196,143,.4), inset 0 -2px 0 rgba(0,0,0,.45);
+  border-top: 2px solid #3b1f0a; border-bottom: 3px solid #3b1f0a;
+}
+.lcornice__sawtooth { position: absolute; top: 0; left: 0; right: 0; height: 10px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10' preserveAspectRatio='xMinYMid'><path d='M0 10 L4 2 L8 10 L12 2 L16 10 Z' fill='%236d3e1a' stroke='%232a1407' stroke-width='.8'/><path d='M0 10 L4 3 L8 10' fill='none' stroke='%23f3d3a4' stroke-width='.4' opacity='.55'/></svg>");
+  background-repeat: repeat-x; background-size: 16px 10px;
+}
+.lcornice__swastika { position: absolute; top: 12px; left: 0; right: 0; height: 26px;
+  background: linear-gradient(180deg, #d49762, #a66637);
+  box-shadow: inset 0 1px 0 rgba(243,211,164,.5), inset 0 -1px 0 rgba(0,0,0,.35);
+}
+.lcornice__swastika::before { content: ""; position: absolute; inset: 3px 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 20' preserveAspectRatio='xMinYMid'><g fill='none' stroke='%232a1407' stroke-width='1.5' stroke-linejoin='miter' stroke-linecap='square'><path d='M2 18 L2 2 L18 2 L18 10 L10 10 L10 6 L14 6 L14 14 L6 14 L6 18'/><path d='M22 2 L22 18 L38 18 L38 10 L30 10 L30 14 L34 14 L34 6 L26 6 L26 2'/></g><g fill='none' stroke='%23f3d3a4' stroke-width='.6' stroke-linejoin='miter' opacity='.45'><path d='M2 17 L2 1 L18 1 L18 9 L10 9 L10 5 L14 5 L14 13 L6 13 L6 17'/><path d='M22 1 L22 17 L38 17 L38 9 L30 9 L30 13 L34 13 L34 5 L26 5 L26 1'/></g></svg>");
+  background-repeat: repeat-x; background-size: 40px 20px;
+}
+.lcornice__dentils { position: absolute; top: 40px; left: 0; right: 0; height: 14px;
+  background-image:
+    linear-gradient(180deg, #ecc48f 0 1px, transparent 1px 100%),
+    linear-gradient(90deg, #d49762 0 14px, #2a1407 14px 16px, #6d3e1a 16px 26px, #2a1407 26px 28px);
+  background-size: 100% 100%, 28px 100%;
+  box-shadow: inset 0 2px 3px rgba(0,0,0,.45), inset 0 -1px 0 rgba(0,0,0,.6);
+}
+.lcornice__vine { position: absolute; top: 56px; left: 0; right: 0; height: 18px;
+  background: linear-gradient(180deg, #a66637, #6d3e1a);
+  box-shadow: inset 0 1px 0 rgba(236,196,143,.35), inset 0 -1px 0 rgba(0,0,0,.4);
+}
+.lcornice__vine::before { content: ""; position: absolute; inset: 2px 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 14' preserveAspectRatio='xMinYMid'><g fill='none' stroke='%232a1407' stroke-width='1.1' stroke-linejoin='round' stroke-linecap='round'><path d='M0 7 C 6 1, 14 1, 20 7 C 26 13, 34 13, 40 7 C 46 1, 54 1, 60 7'/><circle cx='10' cy='4' r='1.4' fill='%232a1407'/><circle cx='30' cy='10' r='1.4' fill='%232a1407'/><circle cx='50' cy='4' r='1.4' fill='%232a1407'/><path d='M6 4 L6 2 M14 4 L14 2 M26 10 L26 12 M34 10 L34 12 M46 4 L46 2 M54 4 L54 2' stroke-width='.8'/></g><g fill='none' stroke='%23f3d3a4' stroke-width='.5' opacity='.5'><path d='M0 6.2 C 6 0.2, 14 0.2, 20 6.2 C 26 12.2, 34 12.2, 40 6.2 C 46 0.2, 54 0.2, 60 6.2'/></g></svg>");
+  background-repeat: repeat-x; background-size: 60px 14px;
+}
+.lcornice__brackets { position: absolute; bottom: 0; left: 0; right: 0; height: 14px;
+  background-image:
+    linear-gradient(180deg, transparent 0 1px, rgba(0,0,0,.35) 1px 2px, transparent 2px 100%),
+    linear-gradient(90deg, #6d3e1a 0 20px, #2a1407 20px 22px, #a66637 22px 42px, #2a1407 42px 44px);
+  background-size: 100% 100%, 44px 100%;
+  box-shadow: inset 0 2px 2px rgba(0,0,0,.4), inset 0 -1px 0 rgba(0,0,0,.65);
+}
+.lcornice__brackets::before { content: ""; position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 14' preserveAspectRatio='xMinYMid'><path d='M4 14 L4 6 L8 2 L14 2 L18 6 L18 14 Z' fill='none' stroke='%232a1407' stroke-width='.9'/><path d='M26 14 L26 6 L30 2 L36 2 L40 6 L40 14 Z' fill='none' stroke='%232a1407' stroke-width='.9'/></svg>");
+  background-repeat: repeat-x; background-size: 44px 14px; opacity: .55;
+}
+/* Yellow Max Classes pin-line (Variant B) */
+.lcornice--brand::after { content: ""; position: absolute; bottom: 14px; left: 0; right: 0;
+  height: 1.5px; background: #F5B544; opacity: .9;
+}
+@media (max-width: 600px) { .lcornice { height: 66px; }
+  .lcornice__sawtooth { height: 7px; background-size: 12px 7px; }
+  .lcornice__swastika { top: 9px; height: 20px; }
+  .lcornice__swastika::before { background-size: 30px 15px; }
+  .lcornice__dentils { top: 30px; height: 11px; background-size: 100% 100%, 22px 100%; }
+  .lcornice__vine { top: 42px; height: 13px; background-size: 45px 10px; }
+  .lcornice__brackets { height: 11px; background-size: 100% 100%, 34px 100%; }
+  .lcornice--brand::after { bottom: 11px; }
+}

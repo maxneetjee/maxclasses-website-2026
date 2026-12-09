@@ -23,6 +23,16 @@
 </head>
 <body>
 <a href="#main" class="skip-link">Skip to main content</a>
+
+<!-- Ladakhi carved-wood cornice (Variant B) -->
+<div class="lcornice lcornice--brand" role="img" aria-label="Traditional Ladakhi carved-wood cornice — welcoming families from Jammu, Kashmir and Ladakh">
+  <div class="lcornice__sawtooth"></div>
+  <div class="lcornice__swastika"></div>
+  <div class="lcornice__dentils"></div>
+  <div class="lcornice__vine"></div>
+  <div class="lcornice__brackets"></div>
+</div>
+
 <div class="topbar"><div class="container topbar__inner">
   <span class="topbar__item">15+ Years of NEET &amp; JEE Results in Jammu</span>
   <span class="topbar__dot">•</span>
@@ -59,10 +69,10 @@
     <h1>Your child's NEET journey has a <span class="hl-wood">family in Jammu</span>.</h1>
     <p class="ladakh-hero__lede">
       For 15 years, Max Classes has been the Jammu home for Ladakh's NEET aspirants —
-      <strong>50+ Ladakhi students</strong> now at MBBS colleges from GMC Jammu and GMC Rajouri to PGIMS Rohtak,
-      many first in their family to wear a white coat. Hostel within walking distance of the centre.
-      Winter care that doesn't send your child away during the road closure. Staff who go to the hospital
-      if they fall sick. Not a marketing line — the way we've worked for 15 years.
+      <strong>48+ named Ladakhi MBBS selections</strong> now wearing white coats at AIIMS, MAMC Delhi, PGIMS Rohtak, SKIMS Srinagar, GMC Jammu, GMC Srinagar, GMC Rajouri, GMC Baramulla, GMC Doda and more.
+      Every one of them is a real student with a photo, a college, and a family in Kargil, Leh, Zanskar, Shargole, Chiktan or Saspol.
+      Hostel within walking distance of the centre. Winter care that doesn't send your child away during the road closure. Staff who go to the hospital if they fall sick.
+      Not a marketing line — the way we've worked for 15 years.
     </p>
     <div class="ladakh-hero__cta">
       <a href="tel:+919622043332" class="btn--ladakh">📞 Call for Ladakh enquiry</a>
@@ -78,8 +88,8 @@
   <div class="container">
     <div class="grid grid--4" style="gap: 20px; text-align: center;">
       <div style="padding: 20px; border-right: 1px dashed var(--ladakh-wood);">
-        <div style="font-family: var(--display); font-weight: 800; font-size: 2.2rem; color: var(--ladakh-wood-deep);">50+</div>
-        <div style="font-size: .9rem; color: #5a6a7c;">Ladakhi alumni at MBBS colleges</div>
+        <div style="font-family: var(--display); font-weight: 800; font-size: 2.2rem; color: var(--ladakh-wood-deep);">48+</div>
+        <div style="font-size: .9rem; color: #5a6a7c;">Named Ladakhi MBBS selections</div>
       </div>
       <div style="padding: 20px; border-right: 1px dashed var(--ladakh-wood);">
         <div style="font-family: var(--display); font-weight: 800; font-size: 2.2rem; color: var(--ladakh-wood-deep);">15+</div>
@@ -129,52 +139,300 @@
 <div class="ladakh-divider"></div>
 
 <!-- NEET 2026 Ladakh selections -->
-<section class="section section--cream">
+<!-- ========== WALL OF FAME — Ladakh Legacy Styles ========== -->
+<style>
+  .wof-year-head { font-family: var(--display); font-weight: 800; font-size: 1.35rem; color: var(--ladakh-wood-deep); margin: 42px 0 18px; padding: 10px 0 10px 18px; border-left: 4px solid var(--ladakh-wood); display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+  .wof-year-head small { font-family: var(--body); font-size: .82rem; font-weight: 500; color: #6a5a46; letter-spacing: .04em; text-transform: uppercase; }
+  .wof-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; }
+  .wof-card { background: #fff; border: 1px solid #e7dfce; border-radius: 12px; overflow: hidden; transition: transform .25s ease, box-shadow .25s ease; opacity: 0; transform: translateY(14px); }
+  .wof-card.is-visible { opacity: 1; transform: translateY(0); }
+  .wof-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(139,90,43,.18); }
+  .wof-card__img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: #f5efe4; display: block; }
+  .wof-card__monogram { width: 100%; aspect-ratio: 1 / 1; background: linear-gradient(135deg, #a66637 0%, #d49762 55%, #ecc48f 100%); display: flex; align-items: center; justify-content: center; color: #faf1dc; font-family: var(--display); font-weight: 800; font-size: 2.4rem; letter-spacing: 2px; text-shadow: 0 2px 4px rgba(0,0,0,.25); position: relative; }
+  .wof-card__monogram::after { content: ""; position: absolute; inset: 10px; border: 1.5px solid rgba(250,241,220,.5); border-radius: 8px; pointer-events: none; }
+  .wof-card__body { padding: 11px 13px 14px; text-align: center; }
+  .wof-card__name { font-family: var(--body); font-weight: 700; font-size: .92rem; color: var(--navy); line-height: 1.2; margin: 0 0 4px; }
+  .wof-card__college { font-size: .74rem; color: #5a6a7c; margin: 0; letter-spacing: .02em; }
+  .wof-card__top { display: inline-block; margin-top: 6px; background: linear-gradient(135deg, #F5B544, #E0A02E); color: #0E1A2B; font-size: .64rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; letter-spacing: .06em; text-transform: uppercase; }
+  .wof-crown { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 920px; margin: 0 auto; }
+  .wof-crown__card { background: linear-gradient(180deg, #faf1dc 0%, #fff 100%); border: 2px solid var(--ladakh-wood); border-radius: 16px; padding: 24px; text-align: center; box-shadow: 0 8px 24px rgba(139,90,43,.14); opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+  .wof-crown__card.is-visible { opacity: 1; transform: translateY(0); }
+  .wof-crown__badge { display: inline-block; background: var(--ladakh-wood-deep); color: #faf1dc; font-family: var(--display); font-weight: 700; font-size: .75rem; padding: 5px 14px; border-radius: 999px; letter-spacing: .1em; margin-bottom: 14px; text-transform: uppercase; }
+  .wof-crown__img { width: 190px; height: 190px; border-radius: 50%; object-fit: cover; margin: 0 auto 14px; border: 4px solid #F5B544; box-shadow: 0 6px 16px rgba(14,26,43,.2); }
+  .wof-crown__name { font-family: var(--display); font-weight: 800; font-size: 1.6rem; color: var(--navy); margin: 0 0 4px; }
+  .wof-crown__college { font-weight: 700; color: var(--ladakh-wood-deep); font-size: 1rem; margin: 0 0 6px; }
+  .wof-crown__note { font-size: .88rem; color: #5a6a7c; font-style: italic; margin: 0; }
+  @media (max-width: 680px) { .wof-crown { grid-template-columns: 1fr; } .wof-crown__img { width: 150px; height: 150px; } }
+  @media (max-width: 480px) { .wof-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; } .wof-card__monogram { font-size: 1.8rem; } }
+</style>
+
+<!-- ========== CROWN STORIES — the two top-tier Ladakh alumni ========== -->
+<section class="section section--cream" id="legacy">
   <div class="container">
     <header class="section__head section__head--center">
-      <p class="eyebrow" style="color: var(--ladakh-wood-deep);">NEET 2026 · Ladakh</p>
-      <h2>Named. From Ladakh. Now wearing white coats.</h2>
-      <p class="section__lede">Our biggest year ever — including <strong>three Ladakhi MBBS admissions</strong> you can verify by name.</p>
+      <p class="eyebrow" style="color: var(--ladakh-wood-deep);">The Legacy · 15 Years from Ladakh</p>
+      <h2>Two names Ladakhi families have known for a decade.</h2>
+      <p class="section__lede">The two Ladakhi Max Classes alumni at India's two most competitive medical colleges — AIIMS and MAMC Delhi. Not legends. Real people. Every family in Leh and Kargil knows at least one of them.</p>
     </header>
-    <div class="grid grid--4 ranker-grid" style="max-width: 1100px; margin: 32px auto 0;">
-      <figure class="ranker ranker--featured">
-        <img src="images/rankers/2026/deskyong-angmo-pgims-rohtak-gmc-srinagar.png" alt="Deskyong Angmo — MBBS GMC Srinagar &amp; PGIMS Rohtak, NEET 2026 (524 marks), Max Classes Ladakhi student" loading="lazy" />
-        <figcaption>
-          <strong>Deskyong Angmo</strong>
-          <span>MBBS · GMC Srinagar &amp; PGIMS Rohtak · 524 marks</span>
-          <span class="ranker__badge ranker__badge--top">Top College · Ladakh</span>
-        </figcaption>
+    <div class="wof-crown">
+      <div class="wof-crown__card">
+        <span class="wof-crown__badge">Top College · AIIMS</span>
+        <img class="wof-crown__img" src="images/ladakh/notable/syed-ibrahim-aiims.jpg" alt="Syed Ibrahim — MBBS AIIMS, Ladakhi Max Classes alumnus" loading="lazy" />
+        <h3 class="wof-crown__name">Syed Ibrahim</h3>
+        <p class="wof-crown__college">MBBS · AIIMS</p>
+        <p class="wof-crown__note">From Ladakh to one of India's two most competitive medical seats. Coached at Max Classes, Jammu.</p>
+      </div>
+      <div class="wof-crown__card">
+        <span class="wof-crown__badge">Top College · MAMC Delhi</span>
+        <img class="wof-crown__img" src="images/ladakh/notable/manzoor-hussain-mamc.jpg" alt="Manzoor Hussain — MBBS MAMC Delhi (Maulana Azad), NEET 2022, Ladakhi Max Classes alumnus" loading="lazy" />
+        <h3 class="wof-crown__name">Manzoor Hussain</h3>
+        <p class="wof-crown__college">MBBS · MAMC Delhi · NEET 2022</p>
+        <p class="wof-crown__note">Maulana Azad Medical College — one of the top five in India. From Ladakh. Coached at Max Classes, Jammu.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== WALL OF FAME — Year by year ========== -->
+<section class="section section--light" id="wall-of-fame">
+  <div class="container">
+    <header class="section__head section__head--center">
+      <p class="eyebrow" style="color: var(--ladakh-wood-deep);">Wall of Fame · 2021 → 2026</p>
+      <h2>48+ Ladakhi doctors made at Max Classes.</h2>
+      <p class="section__lede">Every student below is a real Ladakhi Max Classes alumnus. Every college listed is where they are studying MBBS right now. Scroll year by year.</p>
+    </header>
+
+    <!-- ===== NEET 2021 ===== -->
+    <h3 class="wof-year-head">NEET 2021 <small>· 3 named Ladakhi selections</small></h3>
+    <div class="wof-grid">
+      <figure class="wof-card">
+        <div class="wof-card__monogram">D</div>
+        <div class="wof-card__body"><p class="wof-card__name">Dolma</p><p class="wof-card__college">MBBS · GMC Srinagar</p></div>
       </figure>
-      <figure class="ranker ranker--featured">
-        <img src="images/rankers/2026/yasmeen-batool-gmc-baramulla.jpeg" alt="Yasmeen Batool — MBBS GMC Baramulla, NEET 2026, Max Classes Ladakhi student" loading="lazy" />
-        <figcaption>
-          <strong>Yasmeen Batool</strong>
-          <span>MBBS · GMC Baramulla</span>
-          <span class="ranker__badge ranker__badge--top">Ladakh star</span>
-        </figcaption>
+      <figure class="wof-card">
+        <img class="wof-card__img" src="images/ladakh/2021/padma-gmc-kathua.jpg" alt="Padma — MBBS GMC Kathua, NEET 2021, Ladakhi Max Classes alumna" loading="lazy" />
+        <div class="wof-card__body"><p class="wof-card__name">Padma</p><p class="wof-card__college">MBBS · GMC Kathua</p></div>
       </figure>
-      <figure class="ranker ranker--featured">
-        <img src="images/rankers/2026/stanzin-deydon-gmc-rajouri.jpg" alt="Stanzin Deydon — MBBS GMC Rajouri, NEET 2026, Max Classes Ladakhi student" loading="lazy" />
-        <figcaption>
-          <strong>Stanzin Deydon</strong>
-          <span>MBBS · GMC Rajouri</span>
-          <span class="ranker__badge ranker__badge--top">Ladakh star</span>
-        </figcaption>
-      </figure>
-      <figure class="ranker ranker--featured">
-        <img src="images/rankers/2026/wasim-akram-gmc-doda.png" alt="Wasim Akram — MBBS GMC Doda, NEET 2026, Max Classes Ladakhi student (former Allen Kota)" loading="lazy" />
-        <figcaption>
-          <strong>Wasim Akram</strong>
-          <span>MBBS · GMC Doda</span>
-          <span class="ranker__badge ranker__badge--top">Ladakh star</span>
-        </figcaption>
+      <figure class="wof-card">
+        <img class="wof-card__img" src="images/ladakh/2021/roqiya-bano-gmc-srinagar.jpg" alt="Roqiya Bano — MBBS GMC Srinagar, NEET 2021, Ladakhi Max Classes alumna from Kargil" loading="lazy" />
+        <div class="wof-card__body"><p class="wof-card__name">Roqiya Bano</p><p class="wof-card__college">MBBS · GMC Srinagar · from Kargil</p></div>
       </figure>
     </div>
-    <p style="text-align: center; margin-top: 28px;">
-      <a href="rankers.html" class="link-arrow" style="color: var(--ladakh-wood-deep);">See the full NEET 2026 class · 22+ selections →</a>
+
+    <!-- ===== NEET 2022 ===== -->
+    <h3 class="wof-year-head">NEET 2022 <small>· 3 named Ladakhi selections — incl. MAMC Delhi</small></h3>
+    <div class="wof-grid">
+      <figure class="wof-card">
+        <img class="wof-card__img" src="images/ladakh/notable/manzoor-hussain-mamc.jpg" alt="Manzoor Hussain — MBBS MAMC Delhi, NEET 2022" loading="lazy" />
+        <div class="wof-card__body"><p class="wof-card__name">Manzoor Hussain</p><p class="wof-card__college">MBBS · MAMC Delhi</p><span class="wof-card__top">Top College</span></div>
+      </figure>
+      <figure class="wof-card">
+        <img class="wof-card__img" src="images/ladakh/2022/samkar-dolma-gmc-anantnag.jpg" alt="Samkar Dolma — MBBS GMC Anantnag, NEET 2022, Ladakhi Max Classes alumna from Leh" loading="lazy" />
+        <div class="wof-card__body"><p class="wof-card__name">Samkar Dolma</p><p class="wof-card__college">MBBS · GMC Anantnag · from Leh</p></div>
+      </figure>
+      <figure class="wof-card">
+        <div class="wof-card__monogram">S</div>
+        <div class="wof-card__body"><p class="wof-card__name">Sonam</p><p class="wof-card__college">MBBS · GMC Rajouri · Saspol</p></div>
+      </figure>
+    </div>
+
+    <!-- ===== NEET 2023 ===== -->
+    <h3 class="wof-year-head">NEET 2023 <small>· 8 named selections, including MAMC Delhi &amp; GMC Meerut</small></h3>
+    <div class="wof-grid">
+      <figure class="wof-card">
+        <div class="wof-card__monogram">FK</div>
+        <div class="wof-card__body"><p class="wof-card__name">Fatima Kaneez</p><p class="wof-card__college">MBBS · MAMC Delhi</p><span class="wof-card__top">Top College</span></div>
+      </figure>
+      <figure class="wof-card">
+        <div class="wof-card__monogram">M</div>
+        <div class="wof-card__body"><p class="wof-card__name">Maqsooma</p><p class="wof-card__college">MBBS · SKIMS Srinagar</p><span class="wof-card__top">Top College</span></div>
+      </figure>
+      <figure class="wof-card">
+        <div class="wof-card__monogram">F</div>
+        <div class="wof-card__body"><p class="wof-card__name">Fatima</p><p class="wof-card__college">MBBS · GMC Meerut</p></div>
+      </figure>
+      <figure class="wof-card">
+        <div class="wof-card__monogram">J</div>
+        <div class="wof-card__body"><p class="wof-card__name">Javed</p><p class="wof-card__college">MBBS · GMC Jammu</p></div>
+      </figure>
+      <figure class="wof-card">
+        <div class="wof-card__monogram">KB</div>
+        <div class="wof-card__body"><p class="wof-card__name">Kousar Bano</p><p class="wof-card__college">MBBS · GMC Jammu</p></div>
+      </figure>
+      <figure class="wof-card">
+        <div class="wof-card__monogram">S</div>
+        <div class="wof-card__body"><p class="wof-card__name">Sonam</p><p class="wof-card__college">MBBS · GMC Rajouri · Saspol · sister of Sonam (NEET 2022)</p></div>
+      </figure>
+      <figure class="wof-card">
+        <div class="wof-card__monogram">ZA</div>
+        <div class="wof-card__body"><p class="wof-card__name">Zaheer Abbas</p><p class="wof-card__college">MBBS · GMC Anantnag</p></div>
+      </figure>
+      <figure class="wof-card">
+        <div class="wof-card__monogram">FB</div>
+        <div class="wof-card__body"><p class="wof-card__name">Fareeda Batool</p><p class="wof-card__college">MBBS · Ladakh selection</p></div>
+      </figure>
+    </div>
+
+    <!-- ===== NEET 2024 ===== -->
+    <h3 class="wof-year-head">NEET 2024 <small>· 4 named Ladakhi selections</small></h3>
+    <div class="wof-grid">
+      <figure class="wof-card">
+        <img class="wof-card__img" src="images/rankers/2024/youdol-gmc-baramulla.jpg" alt="Youdol — MBBS GMC Baramulla, NEET 2024, Ladakhi Max Classes alumna" loading="lazy" />
+        <div class="wof-card__body"><p class="wof-card__name">Youdol</p><p class="wof-card__college">MBBS · GMC Baramulla</p></div>
+      </figure>
+      <figure class="wof-card">
+        <img class="wof-card__img" src="images/rankers/2024/taslima-naaz-gmc-rajouri.jpg" alt="Taslima Naaz — MBBS GMC Rajouri, NEET 2024, Ladakhi Max Classes alumna" loading="lazy" />
+        <div class="wof-card__body"><p class="wof-card__name">Taslima Naaz</p><p class="wof-card__college">MBBS · GMC Rajouri</p></div>
+      </figure>
+      <figure class="wof-card">
+        <img class="wof-card__img" src="images/rankers/2024/nilza-gmc.jpg" alt="Nilza Angmo — MBBS GMC, NEET 2024, Ladakhi Max Classes alumna" loading="lazy" />
+        <div class="wof-card__body"><p class="wof-card__name">Nilza Angmo</p><p class="wof-card__college">MBBS · GMC</p></div>
+      </figure>
+      <figure class="wof-card">
+        <div class="wof-card__monogram">KN</div>
+        <div class="wof-card__body"><p class="wof-card__name">Kharoon Nissa</p><p class="wof-card__college">MBBS · Ladakh selection</p></div>
+      </figure>
+    </div>
+
+    <!-- ===== NEET 2025 ===== -->
+    <h3 class="wof-year-head">NEET 2025 <small>· 12 named Ladakhi selections — SKIMS, CMC, MLB Jhansi &amp; more</small></h3>
+    <div class="wof-grid">
+      <figure class="wof-card">
+        <div class="wof-card__monogram">YK</div>
+        <div class="wof-card__body"><p class="wof-card__name">Younus Khan</p><p class="wof-card__college">MBBS · SKIMS Srinagar</p><span class="wof-card__top">Top College</span></div>
+      </figure>
+      <figure class="wof-card">
+        <div class="wof-card__monogram">JC</div>
+        <div class="wof-card__body"><p class="wof-card__name">Jigmet</p><p class="wof-card__college">MBBS · CMC (Jharkhand)</p><span class="wof-card__top">Top College</span></div>
+      </figure>
+      <figure class="wof-card">
+        <div class="wof-card__monogram">JP</div>
+        <div class="wof-card__body"><p class="wof-card__name">Jigmet Palmo</p><p class="wof-card__college">MBBS · GMC Doda</p></div>
+      </figure>
+      <figure class="wof-card">
+        <div class="wof-card__monogram">Z</div>
+        <div class="wof-card__body"><p class="wof-card__name">Zaibun</p><p class="wof-card__college">MBBS · MLB Jhansi</p></div>
+      </figure>
+      <figure class="wof-card">
+        <div class="wof-card__monogram">DY</div>
+        <div class="wof-card__body"><p class="wof-card__name">Deskyong</p><p class="wof-card__college">MBBS · GMC Handwara</p></div>
+      </figure>
+      <figure class="wof-card">
+        <img class="wof-card__img" src="images/rankers/2025/rigzen-namgyal-gmc-srinagar.jpg" alt="Rigzen Namgyal — MBBS GMC Srinagar, NEET 2025, Ladakhi Max Classes alumnus" loading="lazy" />
+        <div class="wof-card__body"><p class="wof-card__name">Rigzen Namgyal</p><p class="wof-card__college">MBBS · GMC Srinagar</p></div>
+      </figure>
+      <figure class="wof-card">
+        <img class="wof-card__img" src="images/rankers/2025/shazia-gmc-handwara.jpg" alt="Shazia Tabasum — MBBS GMC Handwara, NEET 2025, Ladakhi Max Classes alumna" loading="lazy" />
+        <div class="wof-card__body"><p class="wof-card__name">Shazia Tabasum</p><p class="wof-card__college">MBBS · GMC Handwara</p></div>
+      </figure>
+      <figure class="wof-card">
+        <img class="wof-card__img" src="images/rankers/2025/altaf-gmc-jammu.jpg" alt="Altaf — MBBS GMC Jammu, NEET 2025, Ladakhi Max Classes alumnus" loading="lazy" />
+        <div class="wof-card__body"><p class="wof-card__name">Altaf</p><p class="wof-card__college">MBBS · GMC Jammu</p></div>
+      </figure>
+      <figure class="wof-card">
+        <img class="wof-card__img" src="images/rankers/2025/nahida-bano-gmc-jammu.jpg" alt="Nahida Bano — MBBS GMC Jammu, NEET 2025, Ladakhi Max Classes alumna" loading="lazy" />
+        <div class="wof-card__body"><p class="wof-card__name">Nahida Bano</p><p class="wof-card__college">MBBS · GMC Jammu</p></div>
+      </figure>
+      <figure class="wof-card">
+        <img class="wof-card__img" src="images/rankers/2025/kharoon-nissa-gmc-anantnag.jpg" alt="Kharoon Nissa — MBBS GMC Anantnag, NEET 2025, Ladakhi Max Classes alumna" loading="lazy" />
+        <div class="wof-card__body"><p class="wof-card__name">Kharoon Nissa</p><p class="wof-card__college">MBBS · GMC Anantnag</p></div>
+      </figure>
+      <figure class="wof-card">
+        <img class="wof-card__img" src="images/rankers/2025/fatima-sogra-gmc-baramulla.jpg" alt="Fatima Sogra — MBBS GMC Baramulla, NEET 2025, Ladakhi Max Classes alumna" loading="lazy" />
+        <div class="wof-card__body"><p class="wof-card__name">Fatima Sogra</p><p class="wof-card__college">MBBS · GMC Baramulla</p></div>
+      </figure>
+      <figure class="wof-card">
+        <img class="wof-card__img" src="images/rankers/2025/anwar-gmc.jpg" alt="Anwar — MBBS GMC, NEET 2025, Ladakhi Max Classes alumnus" loading="lazy" />
+        <div class="wof-card__body"><p class="wof-card__name">Anwar</p><p class="wof-card__college">MBBS · GMC</p></div>
+      </figure>
+    </div>
+
+    <!-- ===== NEET 2026 ===== -->
+    <h3 class="wof-year-head">NEET 2026 <small>· 13+ named Ladakhi selections (incl. GMC Chhattisgarh) — our biggest year yet</small></h3>
+    <div class="wof-grid">
+      <figure class="wof-card">
+        <img class="wof-card__img" src="images/rankers/2026/deskyong-angmo-pgims-rohtak-gmc-srinagar.png" alt="Deskyong Angmo — MBBS PGIMS Rohtak &amp; GMC Srinagar, NEET 2026, Ladakhi Max Classes alumna" loading="lazy" />
+        <div class="wof-card__body"><p class="wof-card__name">Deskyong Angmo</p><p class="wof-card__college">PGIMS Rohtak + GMC Srinagar</p><span class="wof-card__top">Top College</span></div>
+      </figure>
+      <figure class="wof-card">
+        <img class="wof-card__img" src="images/rankers/2026/yasmeen-batool-gmc-baramulla.jpeg" alt="Yasmeen Batool — MBBS GMC Baramulla, NEET 2026, Ladakhi Max Classes alumna" loading="lazy" />
+        <div class="wof-card__body"><p class="wof-card__name">Yasmeen Batool</p><p class="wof-card__college">MBBS · GMC Baramulla</p></div>
+      </figure>
+      <figure class="wof-card">
+        <img class="wof-card__img" src="images/rankers/2026/stanzin-deydon-gmc-rajouri.jpg" alt="Stanzin Deydon — MBBS GMC Rajouri, NEET 2026, Ladakhi Max Classes alumna" loading="lazy" />
+        <div class="wof-card__body"><p class="wof-card__name">Stanzin Deydon</p><p class="wof-card__college">MBBS · GMC Rajouri</p></div>
+      </figure>
+      <figure class="wof-card">
+        <img class="wof-card__img" src="images/rankers/2026/wasim-akram-gmc-doda.png" alt="Wasim Akram — MBBS GMC Doda, NEET 2026, Ladakhi Max Classes alumnus" loading="lazy" />
+        <div class="wof-card__body"><p class="wof-card__name">Wasim Akram</p><p class="wof-card__college">MBBS · GMC Doda</p></div>
+      </figure>
+      <figure class="wof-card">
+        <img class="wof-card__img" src="images/rankers/2026/nergis-banoo-gmc-handwara.jpeg" alt="Nergis Banoo — MBBS GMC Handwara, NEET 2026, Ladakhi Max Classes alumna" loading="lazy" />
+        <div class="wof-card__body"><p class="wof-card__name">Nergis Banoo</p><p class="wof-card__college">MBBS · GMC Handwara</p></div>
+      </figure>
+      <figure class="wof-card">
+        <img class="wof-card__img" src="images/rankers/2026/muskan-zehra-gmc-doda.jpeg" alt="Muskan Zehra — MBBS GMC Doda, NEET 2026, Ladakhi Max Classes alumna" loading="lazy" />
+        <div class="wof-card__body"><p class="wof-card__name">Muskan Zehra</p><p class="wof-card__college">MBBS · GMC Doda</p></div>
+      </figure>
+      <figure class="wof-card">
+        <img class="wof-card__img" src="images/rankers/2026/naheeda-fatima-gmc-doda.png" alt="Naheeda Fatima — MBBS GMC Doda, NEET 2026, Ladakhi Max Classes alumna" loading="lazy" />
+        <div class="wof-card__body"><p class="wof-card__name">Naheeda Fatima</p><p class="wof-card__college">MBBS · GMC Doda</p></div>
+      </figure>
+      <figure class="wof-card">
+        <img class="wof-card__img" src="images/rankers/2026/mohd-imran-gmc-rajouri.jpeg" alt="Mohd Imran — MBBS GMC Rajouri, NEET 2026, Ladakhi Max Classes alumnus" loading="lazy" />
+        <div class="wof-card__body"><p class="wof-card__name">Mohd Imran</p><p class="wof-card__college">MBBS · GMC Rajouri</p></div>
+      </figure>
+      <figure class="wof-card">
+        <img class="wof-card__img" src="images/rankers/2026/ghulam-mohammad-gmc-baramulla.png" alt="Ghulam Mohammad — MBBS GMC Baramulla, NEET 2026, Ladakhi Max Classes alumnus" loading="lazy" />
+        <div class="wof-card__body"><p class="wof-card__name">Ghulam Mohammad</p><p class="wof-card__college">MBBS · GMC Baramulla</p></div>
+      </figure>
+      <figure class="wof-card">
+        <img class="wof-card__img" src="images/rankers/2026/rafiullah-gmc-jammu.png" alt="Rafiullah — MBBS GMC Jammu, NEET 2026, Ladakhi Max Classes alumnus" loading="lazy" />
+        <div class="wof-card__body"><p class="wof-card__name">Rafiullah</p><p class="wof-card__college">MBBS · GMC Jammu</p></div>
+      </figure>
+      <figure class="wof-card">
+        <img class="wof-card__img" src="images/rankers/2026/fatima-rubab-gmc-udhampur.png" alt="Fatima Rubab — MBBS GMC Udhampur, NEET 2026, Ladakhi Max Classes alumna" loading="lazy" />
+        <div class="wof-card__body"><p class="wof-card__name">Fatima Rubab</p><p class="wof-card__college">MBBS · GMC Udhampur</p></div>
+      </figure>
+      <figure class="wof-card">
+        <img class="wof-card__img" src="images/rankers/2026/nelufer-fatima-gmc-rajouri.png" alt="Nelufer Fatima — MBBS GMC Rajouri, NEET 2026, Ladakhi Max Classes alumna" loading="lazy" />
+        <div class="wof-card__body"><p class="wof-card__name">Nelufer Fatima</p><p class="wof-card__college">MBBS · GMC Rajouri</p></div>
+      </figure>
+      <figure class="wof-card">
+        <div class="wof-card__monogram">R</div>
+        <div class="wof-card__body"><p class="wof-card__name">Rafi</p><p class="wof-card__college">MBBS · Ladakh selection</p></div>
+      </figure>
+      <figure class="wof-card">
+        <img class="wof-card__img" src="images/ladakh/2026/farzana-gmc-chhattisgarh.jpg" alt="Farzana — MBBS GMC Chhattisgarh, NEET 2026, Ladakhi Max Classes alumna" loading="lazy" />
+        <div class="wof-card__body"><p class="wof-card__name">Farzana</p><p class="wof-card__college">MBBS · GMC Chhattisgarh</p><span class="wof-card__top">Top College</span></div>
+      </figure>
+    </div>
+
+    <p style="text-align: center; margin-top: 44px;">
+      <a href="rankers.html" class="link-arrow" style="color: var(--ladakh-wood-deep);">See the complete alumni archive — J&amp;K + Ladakh + Jammu →</a>
     </p>
   </div>
 </section>
+
+<!-- Scroll-reveal animation for Wall of Fame cards -->
+<script>
+  (function(){
+    if (!('IntersectionObserver' in window)) {
+      document.querySelectorAll('.wof-card, .wof-crown__card').forEach(function(el){ el.classList.add('is-visible'); });
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) {
+          entry.target.style.transitionDelay = (Math.random() * 0.25).toFixed(2) + 's';
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.wof-card, .wof-crown__card').forEach(function(el){ io.observe(el); });
+  })();
+</script>
 
 <!-- DISTRICTS -->
 <section class="section section--light" style="padding: 56px 0;">

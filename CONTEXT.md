@@ -40,7 +40,8 @@ Make www.maxclasses.com the strongest NEET/JEE coaching site for Jammu, Kashmir 
 
 - **Preview:** open `index.html` in a browser, or run `python3 -m http.server` in the repo root and visit http://localhost:8000 (needed for root-relative links to behave like production).
 - **Deploy:** Netlify serves the repo root. Work on a branch, open a PR into `main`, merge, and Netlify publishes `main`.
-- **Important:** the build plugins and redirects in `netlify.toml` only run when Netlify is linked to this GitHub repo. A drag-and-drop deploy (as described in `DEPLOY-GUIDE.md`) skips the plugins. Check the Netlify site is linked to `maxneetjee/maxclasses-website-2026` on `main`.
+- **Deploy previews:** Netlify project `subtle-dolphin-3aa3e8` is linked to this repo and posts a preview link on every PR. Check the preview before merging.
+- Note: `DEPLOY-GUIDE.md` still describes the older drag-and-drop flow, which skips the `netlify.toml` plugins. Use Git deploys only.
 
 ## Conventions
 
@@ -54,7 +55,7 @@ Make www.maxclasses.com the strongest NEET/JEE coaching site for Jammu, Kashmir 
 
 ## Open work and ideas
 
-1. **Confirm Netlify is linked to GitHub** (see Deploy above) so plugins, headers and redirects actually run.
+1. **Confirm the custom domain** www.maxclasses.com points at the Git-linked Netlify project (`subtle-dolphin-3aa3e8`), not an older drag-and-drop site, and update `DEPLOY-GUIDE.md` to the Git flow.
 2. **Sitemap double source:** `@netlify/plugin-sitemap` regenerates `sitemap.xml` at build time and overwrites the hand-written one. Pick one: keep the plugin and stop editing the file by hand, or drop the plugin.
 3. **Sitemap ping plugin is likely a no-op:** Google retired its sitemap ping endpoint in 2023. Rely on Search Console (sitemap submitted once) and Bing Webmaster Tools instead; consider removing `netlify-plugin-submit-sitemap`.
 4. **No `404.html`:** the sitemap plugin excludes one, but it does not exist. Add a branded 404 with links to programs and WhatsApp.

@@ -8,7 +8,9 @@ The process has 4 stages:
 3. Point your domain to Netlify (15 min + DNS wait)
 4. Submit to Google for SEO (15 min)
 
-You don't need any technical skills. If you can drag a folder and copy-paste, you can do this.
+You don't need any technical skills.
+
+> **Status (Dec 2026):** the site is live. It deploys automatically from GitHub (repo `maxneetjee/maxclasses-website-2026`) through the Git-linked Netlify project `subtle-dolphin-3aa3e8`. **Do not use Netlify drag-and-drop any more:** it skips the build plugins and headers in `netlify.toml` and can overwrite the Git deploy. Stages 2 to 4 below are kept as a record of the one-time setup.
 
 ---
 
@@ -17,7 +19,7 @@ You don't need any technical skills. If you can drag a folder and copy-paste, yo
 Before doing anything else, look at the site exactly as visitors will see it.
 
 1. Open **Finder**.
-2. Navigate to: **Desktop → For new website → website**.
+2. Open your copy of the repo (GitHub Desktop: **Repository → Show in Finder**).
 3. Double-click **`index.html`**. The homepage opens in Chrome / Safari.
 4. Use the top navigation (Home, About, Programs, Faculty, Top Rankers, Reviews, Blog, Contact) to click through every page.
 5. Test it on your phone: AirDrop the `index.html` file to your iPhone, or copy the entire `website` folder onto an iPad and open `index.html`. (Or just resize your browser window narrow on your laptop — same effect.)
@@ -26,33 +28,14 @@ Before doing anything else, look at the site exactly as visitors will see it.
 
 ---
 
-## STAGE 2 — Deploy to Netlify
+## STAGE 2 — Deploy to Netlify (from GitHub)
 
-Netlify is a free hosting service. It will give you a public URL (something like `maxclasses-jammu.netlify.app`) within 30 seconds. After that we'll switch it to your real domain.
+1. Sign in at <https://app.netlify.com> with the Max Classes account.
+2. **Add new site → Import an existing project → GitHub**, pick `maxneetjee/maxclasses-website-2026`.
+3. Leave the build command empty and set the publish directory to `.` (this is already in `netlify.toml`).
+4. Deploy. Netlify now publishes `main` on every merge and posts a preview link on every pull request.
 
-### 2.1 — Create a Netlify account
-
-1. Open <https://app.netlify.com/signup> in your browser.
-2. Click **"Sign up with email"** (or use your Google account — easiest).
-3. Use the email **maxneetjee@gmail.com** so this account is in your control.
-4. Verify your email if Netlify sends a confirmation.
-
-### 2.2 — Drag-drop deploy
-
-1. Inside the Netlify dashboard, look for a section that says **"Sites"** and a box that says **"Want to deploy a new site without connecting to Git? Drag and drop your site output folder here."**
-2. Open **Finder**.
-3. Go to **Desktop → For new website**.
-4. **Drag the entire `website` folder** onto that drop zone in Netlify.
-5. Wait ~30 seconds while Netlify uploads and processes the files.
-6. Netlify will give you a temporary URL like **`https://luminous-pastry-12345.netlify.app`**. Click it. The site should open exactly as it does on your Desktop.
-
-**That's it — the site is live on the internet.** Anyone with that URL can visit it. The next stage is just renaming it to www.maxclasses.com.
-
-### 2.3 — Rename the Netlify subdomain (optional, easier to remember)
-
-1. In Netlify, click **Site settings → Domain management → Site name**.
-2. Change it to something like **`maxclasses-jammu`**.
-3. Save. Your URL becomes **`https://maxclasses-jammu.netlify.app`**.
+This is already done: the live project is `subtle-dolphin-3aa3e8`.
 
 ---
 
@@ -119,7 +102,7 @@ This is what makes the site rank in search.
 Once verified:
 1. In Search Console, go to **Sitemaps** (left sidebar).
 2. Enter `sitemap.xml` and click **Submit**.
-3. Google will crawl your 23 pages over the next few days.
+3. Google will crawl the pages over the next few days. Do the same once in Bing Webmaster Tools (already verified).
 
 ### 4.3 — Update your Google Business Profile
 
@@ -133,15 +116,13 @@ Once verified:
 
 ## Ongoing — How to update the site after launch
 
-Whenever you want anything changed — new ranker added, fees updated, new blog post, anything — message me with the change and I'll update the files and push a new version to Netlify.
+1. Changes are made on a branch and opened as a pull request on GitHub.
+2. Netlify posts a **Deploy Preview** link on the pull request. Open it and check the change.
+3. Merge the pull request into `main`. Netlify publishes the live site within a minute or two.
 
-If a future change is just a text edit (rename a heading, fix a typo, update a phone number), you can also do it yourself:
-1. Open the `website` folder on your Desktop.
-2. Right-click the relevant `.html` file → **Open With → TextEdit**.
-3. Find the text and edit it. **Save**.
-4. Drag-drop the whole `website` folder onto Netlify again. Netlify replaces the live site within 30 seconds.
+For a quick text fix you can also edit the file on github.com (pencil icon), choose **Create a new branch and start a pull request**, check the preview, then merge.
 
-I'll walk you through the first one when it comes up.
+`sitemap.xml` is edited by hand: when a page is added, add it there and to `llms.txt`.
 
 ---
 

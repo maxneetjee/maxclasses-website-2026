@@ -35,6 +35,12 @@
     Cache-Control = "public, max-age=31536000, immutable"
 
 [[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# CSS and JS links carry ?v=<date>; bump it on every page when either file changes.
+[[headers]]
   for = "/css/*"
   [headers.values]
     Cache-Control = "public, max-age=604800"

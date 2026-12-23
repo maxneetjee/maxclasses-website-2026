@@ -132,3 +132,13 @@ For a quick text fix you can also edit the file on github.com (pencil icon), cho
 - DNS not propagating after 24 hours? Send me the DNS records you added — most often there's a typo.
 - A form submission isn't arriving? Check spam, then tell me — we may need to verify the FormSubmit address.
 - Anything else? Message me. I'll fix it.
+
+## Adding a student photo
+
+Phone photos are 2 to 6 MB each and make the site slow, so pages use small copies.
+
+1. Put the original in `images/rankers/<year>/`.
+2. Run `python3 tools/make-web-images.py images/rankers/<year>/<file>`.
+3. Paste the tag it prints into `rankers.html` and fill in the name, college and year.
+
+If you change `css/styles.css` or `js/script.js`, also change the `?v=` date on every page that links to it, so returning visitors get the new version.

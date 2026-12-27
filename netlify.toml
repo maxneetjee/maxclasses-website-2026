@@ -5,33 +5,13 @@
   publish = "."
 
 # ─── Build plugins ──────────────────────────────────────────────────────────
-# 1. Auto-generate sitemap.xml at build time from all HTML files.
-#    Replaces our manually-maintained sitemap and keeps it fresh automatically.
-[[plugins]]
-  package = "@netlify/plugin-sitemap"
-  [plugins.inputs]
-    buildDir = "."
-    prettyURLs = true
-    trailingSlash = false
-    exclude = [
-      "./404.html"
-    ]
+# sitemap.xml is maintained by hand so its URLs match each page's canonical
+# tag (the .html form). The old @netlify/plugin-sitemap rewrote it with
+# extension-less URLs that disagreed with the canonicals, and the sitemap
+# ping plugin was a no-op (Google retired the ping endpoint in 2023).
+# Sitemap is submitted once in Google Search Console and Bing Webmaster Tools.
 
-# 2. After every production build, ping Google + Yandex with the fresh sitemap.
-#    (Bing stopped anonymous sitemap submissions in May 2022 — handle that via
-#    Bing Webmaster Tools "Import from Google Search Console" manually, once.)
-[[plugins]]
-  package = "netlify-plugin-submit-sitemap"
-  [plugins.inputs]
-    baseUrl = "https://www.maxclasses.com/"
-    sitemapPath = "/sitemap.xml"
-    providers = [
-      "google",
-      "yandex"
-    ]
-    ignorePeriod = 0
-
-# 3. Run Lighthouse on every build — catches performance / SEO / accessibility
+# Run Lighthouse on every build — catches performance / SEO / accessibility
 #    regressions early. Warn only, don't fail the build.
 [[plugins]]
   package = "@netlify/plugin-lighthouse"
@@ -54,6 +34,12 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# CSS and JS links carry ?v=<date>; bump it on every page when either file changes.
 [[headers]]
   for = "/css/*"
   [headers.values]

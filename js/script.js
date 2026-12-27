@@ -20,7 +20,7 @@
 
     // Close menu when a link is clicked (on mobile)
     primaryNav.addEventListener('click', function (e) {
-      if (e.target.tagName === 'A' && window.matchMedia('(max-width: 720px)').matches) {
+      if (e.target.tagName === 'A' && window.matchMedia('(max-width: 960px)').matches) {
         primaryNav.classList.remove('is-open');
         navToggle.classList.remove('is-open');
         navToggle.setAttribute('aria-expanded', 'false');

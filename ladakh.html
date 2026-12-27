@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="images/branding/apple-touch-icon.png" />
 <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="fonts/poppins-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="stylesheet" href="css/styles.css?v=20261223" />
+<link rel="stylesheet" href="css/styles.css?v=20261227" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -235,8 +235,7 @@
   .wof-year-head { font-family: var(--display); font-weight: 800; font-size: 1.35rem; color: var(--ladakh-wood-deep); margin: 42px 0 18px; padding: 10px 0 10px 18px; border-left: 4px solid var(--ladakh-wood); display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
   .wof-year-head small { font-family: var(--body); font-size: .82rem; font-weight: 500; color: #6a5a46; letter-spacing: .04em; text-transform: uppercase; }
   .wof-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; }
-  .wof-card { background: #fff; border: 1px solid #e7dfce; border-radius: 12px; overflow: hidden; transition: transform .25s ease, box-shadow .25s ease; opacity: 0; transform: translateY(14px); }
-  .wof-card.is-visible { opacity: 1; transform: translateY(0); }
+  .wof-card { margin: 0; background: #fff; border: 1px solid #e7dfce; border-radius: 12px; overflow: hidden; transition: transform .25s ease, box-shadow .25s ease; }
   .wof-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(139,90,43,.18); }
   .wof-card__img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: #f5efe4; display: block; }
   .wof-card__monogram { width: 100%; aspect-ratio: 1 / 1; background: linear-gradient(135deg, #a66637 0%, #d49762 55%, #ecc48f 100%); display: flex; align-items: center; justify-content: center; color: #faf1dc; font-family: var(--display); font-weight: 800; font-size: 2.4rem; letter-spacing: 2px; text-shadow: 0 2px 4px rgba(0,0,0,.25); position: relative; }
@@ -246,8 +245,7 @@
   .wof-card__college { font-size: .74rem; color: #5a6a7c; margin: 0; letter-spacing: .02em; }
   .wof-card__top { display: inline-block; margin-top: 6px; background: linear-gradient(135deg, #F5B544, #E0A02E); color: #0E1A2B; font-size: .64rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; letter-spacing: .06em; text-transform: uppercase; }
   .wof-crown { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 920px; margin: 0 auto; }
-  .wof-crown__card { background: linear-gradient(180deg, #faf1dc 0%, #fff 100%); border: 2px solid var(--ladakh-wood); border-radius: 16px; padding: 24px; text-align: center; box-shadow: 0 8px 24px rgba(139,90,43,.14); opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
-  .wof-crown__card.is-visible { opacity: 1; transform: translateY(0); }
+  .wof-crown__card { background: linear-gradient(180deg, #faf1dc 0%, #fff 100%); border: 2px solid var(--ladakh-wood); border-radius: 16px; padding: 24px; text-align: center; box-shadow: 0 8px 24px rgba(139,90,43,.14); }
   .wof-crown__badge { display: inline-block; background: var(--ladakh-wood-deep); color: #faf1dc; font-family: var(--display); font-weight: 700; font-size: .75rem; padding: 5px 14px; border-radius: 999px; letter-spacing: .1em; margin-bottom: 14px; text-transform: uppercase; }
   .wof-crown__img { width: 190px; height: 190px; border-radius: 50%; object-fit: cover; margin: 0 auto 14px; border: 4px solid #F5B544; box-shadow: 0 6px 16px rgba(14,26,43,.2); }
   .wof-crown__name { font-family: var(--display); font-weight: 800; font-size: 1.6rem; color: var(--navy); margin: 0 0 4px; }
@@ -503,25 +501,6 @@
   </div>
 </section>
 
-<!-- Scroll-reveal animation for Wall of Fame cards -->
-<script>
-  (function(){
-    if (!('IntersectionObserver' in window)) {
-      document.querySelectorAll('.wof-card, .wof-crown__card').forEach(function(el){ el.classList.add('is-visible'); });
-      return;
-    }
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){
-        if (entry.isIntersecting) {
-          entry.target.style.transitionDelay = (Math.random() * 0.25).toFixed(2) + 's';
-          entry.target.classList.add('is-visible');
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    document.querySelectorAll('.wof-card, .wof-crown__card').forEach(function(el){ io.observe(el); });
-  })();
-</script>
 
 <!-- DISTRICTS -->
 <section class="section section--light" style="padding: 56px 0;">
@@ -562,7 +541,7 @@
     </div>
 
     <p style="text-align: center; margin-top: 32px; color: #D9C8A6; font-size: .95rem;">
-      Both reviews are publicly posted on Max Classes' Google Business Profile. Every alumni name on our <a href="rankers.html" style="color: var(--ladakh-wood-deep); text-decoration: underline;">Top Rankers</a> page is reachable through us for a direct reference call.
+      Both reviews are publicly posted on Max Classes' Google Business Profile. Every alumni name on our <a href="rankers.html" style="color: #ecc48f; text-decoration: underline;">Top Rankers</a> page is reachable through us for a direct reference call.
     </p>
   </div>
 </section>
@@ -676,6 +655,6 @@
   <div class="site-footer__bottom"><div class="container"><span>© <span id="year">2026</span> Max Classes. All rights reserved.</span><a href="privacy.html">Privacy Policy</a></div></div>
 </footer>
 <div class="mobile-dock"><a href="tel:+919622043332" class="mobile-dock__btn mobile-dock__btn--call">📞 Call</a><a href="https://wa.me/919622043332?text=Hello%20Max%20Classes%2C%20I%20would%20like%20to%20know%20more%20about%20NEET%20coaching%20for%20Ladakh%20students." target="_blank" rel="noopener" class="mobile-dock__btn mobile-dock__btn--wa">WhatsApp</a></div>
-<script src="js/script.js?v=20261223" defer></script>
+<script src="js/script.js?v=20261227" defer></script>
 </body>
 </html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en-IN"><head><meta charset="utf-8">
+<title>MAX Classes CBT Test</title>
+<meta name="claude:search" content="Computer-style NEET practice test for phones with student sign-in, timer, question palette and results, plus an office panel for students, tests and ranked lists. Navy and gold MAX Classes look. Also called CBT portal, mock test app, online exam.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0E1A2B">
+<style>
+@font-face{font-family:Inter;src:url(/fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Poppins;src:url(/fonts/poppins-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+:root{color-scheme:light;--navy:#0E1A2B;--navy2:#1A2A40;--gold:#F5B544;--goldt:#8A5A00;--line:#D9DEE5;--soft:#F3F5F8;--mut:#475569;--grn:#1E7E34;--red:#C62828;--pur:#6A3FB5}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:#fff;color:var(--navy);font:16px/1.5 Inter,system-ui,Roboto,sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:Poppins,system-ui,sans-serif;font-weight:800;line-height:1.2;margin:0 0 8px}h1{font-size:26px}h2{font-size:19px}h3{font-size:17px}
+button,input,select,textarea{font:inherit;color:inherit}input,select,textarea{width:100%;padding:11px 12px;border:1px solid #9AA6B5;border-radius:8px;background:#fff}
+button{min-height:44px;padding:9px 16px;border:1px solid #9AA6B5;border-radius:8px;background:#fff;font-weight:600;cursor:pointer}
+button.main{background:var(--gold);border-color:var(--gold);color:var(--navy)}button.dark{background:var(--navy);border-color:var(--navy);color:#fff}button.bad{color:var(--red)}button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #2F6FDB;outline-offset:2px}label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+.link{border:0;background:none;text-decoration:underline;font-weight:500;color:inherit;padding:8px}.mut{color:var(--mut)}.err{color:var(--red);font-weight:600;min-height:24px;margin:10px 0 0}
+.top{background:var(--navy);color:#fff;display:flex;align-items:center;gap:12px;padding:10px 16px}.top img{height:38px;display:block}.top .sp{flex:1}
+.wrap{max-width:960px;margin:0 auto;padding:20px 16px 48px}
+#login{min-height:100dvh;background:var(--navy);color:#fff;display:grid;align-content:center;justify-items:center;padding:24px 16px}#login .logo{width:210px;display:block;margin:0 auto 18px}
+#login form{width:min(380px,100%)}#login input{color:var(--navy)}#login .err{color:#FFB4AB}#login button.main{width:100%;margin-top:18px}#login h1{text-align:center}
+.test{border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}.test>div:first-child{flex:1 1 220px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 12px}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin-bottom:18px;overflow-x:auto}.tabs button{border:0;border-radius:8px 8px 0 0;background:none;white-space:nowrap}.tabs .on{background:var(--navy);color:#fff}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;font-variant-numeric:tabular-nums}th{font-size:13px;background:var(--soft)}
+/* exam */
+#exam{height:100dvh;display:grid;grid-template:auto auto 1fr auto/1fr;overflow:hidden}
+#exam .top{padding:6px 12px}#exam .top img{height:30px}#clock{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}#clock.low{color:#FFB4AB}#net{font-size:13px;color:#FFD98F}
+.subs{display:flex;background:var(--navy2);overflow-x:auto}.subs button{flex:1 0 auto;border:0;border-radius:0;background:none;color:#fff;padding:8px 12px;font-size:15px}.subs .on{background:var(--gold);color:var(--navy)}
+#q{overflow-y:auto;padding:14px 16px 24px}.qh{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:10px}.qh b{font-size:17px}
+#q p{margin:0 0 10px;font-size:17px}sub,sup{line-height:0;font-size:.72em}#q table{width:auto;margin:4px 0 12px}#q td,#q th{border:1px solid #9AA6B5;vertical-align:top;font-size:15px;padding:7px 6px}
+.fig{border:0;padding:0;display:block;width:min(420px,100%);height:auto;margin:4px 0 12px;background:#fff}.fig img{width:100%;max-height:300px;object-fit:contain;display:block}.fig small{font-weight:400;color:var(--mut)}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;font-weight:400;font-size:17px;padding:11px 14px;margin:8px 0;border:1.5px solid #B7C0CC;border-radius:10px;min-height:50px}.opt b{flex:none}
+.opt i.r{flex:none;width:20px;height:20px;border:2px solid #64748B;border-radius:50%}.opt[aria-checked=true]{border-color:var(--navy);background:#FFF4DC}.opt[aria-checked=true] i.r{border:6px solid var(--navy)}
+.bar{display:grid;grid-template-columns:auto 1fr 1fr 1.2fr;gap:6px;padding:8px;border-top:1px solid var(--line);background:var(--soft)}.bar button{padding:6px 8px;font-size:15px;line-height:1.2}.bar .mk{background:var(--pur);border-color:var(--pur);color:#fff}.bar .sv{background:var(--grn);border-color:var(--grn);color:#fff}
+#pal{background:#fff;overflow-y:auto;padding:12px}.leg{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px;font-size:13px;margin-bottom:12px}.leg span{display:flex;gap:7px;align-items:center}
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:7px}.n{min-height:42px;padding:0;border-radius:8px;position:relative;font-variant-numeric:tabular-nums}.leg .n{width:30px;min-height:28px;display:grid;place-items:center;font-weight:600;flex:none;border:1px solid #9AA6B5}
+.n.s1{background:var(--red);border-color:var(--red);color:#fff;border-radius:8px 8px 18px 18px}.n.s2{background:var(--grn);border-color:var(--grn);color:#fff;border-radius:18px 18px 8px 8px}.n.s3,.n.s4{background:var(--pur);border-color:var(--pur);color:#fff;border-radius:50%}.n.s4:after{content:"";position:absolute;right:2px;bottom:2px;width:12px;height:12px;border-radius:50%;background:#35C759;border:2px solid #fff}.leg .n.s4:after{width:9px;height:9px;right:-3px;bottom:-3px}.n.cur{outline:3px solid var(--gold);outline-offset:1px}
+@media(max-width:699px){#pal{position:fixed;inset:auto 0 0;max-height:82dvh;border-radius:16px 16px 0 0;box-shadow:0 -8px 40px #0008;z-index:5;display:none}#pal.open{display:block}#shade{position:fixed;inset:0;background:#0007;z-index:4;display:none}#pal.open+#shade{display:block}}
+@media(min-width:700px){#exam{grid-template-columns:1fr 264px}#exam .top,.subs{grid-column:1/-1}#pal{grid-row:3/5;grid-column:2;border-left:1px solid var(--line)}.bar{grid-row:4;grid-column:1}.palb,.palc{display:none}.bar{grid-template-columns:1fr 1fr 1.2fr}}
+@media(max-height:480px){#exam .top{padding:2px 12px}.subs button{min-height:34px;padding:4px 10px}#q{padding-top:8px}.bar{padding:5px}.bar button{min-height:38px}}
+.score{background:var(--navy);color:#fff;border-radius:16px;padding:24px;text-align:center;margin-bottom:16px}.score strong{display:block;font:800 60px/1.1 Poppins,system-ui;color:var(--gold)}
+dialog{border:0;border-radius:14px;padding:20px;width:min(460px,calc(100vw - 32px));max-height:90dvh;overflow:auto;color:var(--navy)}dialog::backdrop{background:#0E1A2Bbb}dialog .row{justify-content:flex-end;margin-top:16px}dialog.big{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;padding:8px}dialog.big img{width:max(100%,820px);display:block}dialog.big .row{position:sticky;top:0;left:0;margin:0 0 6px}
+.demo{background:var(--gold);color:var(--navy);font-size:14px;text-align:center;padding:6px 12px}
+</style></head><body>
+<main id="app"></main><dialog id="dlg"></dialog>
+<script>const API="https://script.google.com/macros/s/AKfycbwr8aqbIcSd4kiKxm6jfdSwmjD1CAudzWJkgdDmFveIvNNnKcvXdtUcNgrJoIBwJSuJwg/exec";</script>
+<script>
+{
+const LOGO="/images/branding/logo-footer.webp",$=s=>document.querySelector(s),app=$("#app"),dlg=$("#dlg"),demo=window.DEMO;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),rich=s=>esc(s).replace(/&#60;(\/?(?:b|i|sub|sup|br))&#62;/g,"<$1>");
+const wait=ms=>new Promise(r=>setTimeout(r,ms)),when=t=>new Date(t).toLocaleString("en-IN",{weekday:"short",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
+/* If the phone's storage is full or blocked, memory takes over while the page is open. */
+const mem={},LS={get(k){if(k in mem)return mem[k];try{return JSON.parse(localStorage.getItem("maxcbt:"+k))??undefined}catch{}},
+  set(k,v){const t=JSON.stringify(v),n="maxcbt:"+k;try{localStorage.setItem(n,t);delete mem[k]}catch{try{for(const o of Object.keys(localStorage))if(o.startsWith("maxcbt:x:"))localStorage.removeItem(o);localStorage.setItem(n,t);delete mem[k]}catch{mem[k]=v;try{localStorage.removeItem(n)}catch{}}}},
+  del(k){delete mem[k];try{localStorage.removeItem("maxcbt:"+k)}catch{}}};
+/* One name for this page. It survives a refresh, and a second phone or tab has another. */
+const dev=(()=>{let d;try{d=sessionStorage.getItem("maxcbt:dev")}catch{}d=d||Math.random().toString(36).slice(2,14);try{sessionStorage.setItem("maxcbt:dev",d)}catch{}return d})();
+const logo=demo?demo.logo:LOGO,note=demo?'<div class="demo">Preview for Ashish. Nothing here is saved to the office sheet.</div>':"";
+let me=LS.get("me"),boss=null,bossData=null,X=null,tick=0,sync=0,pal=false;
+
+/* One call to the Google side. net:true means the internet failed, so it is safe to try again. */
+async function call(q){
+  if(demo){await wait(120);return demo.call(q)}
+  let r;try{const c=new AbortController,t=setTimeout(()=>c.abort(),60000);r=await(await fetch(API,{method:"POST",body:JSON.stringify(q),signal:c.signal})).json();clearTimeout(t)}
+  catch{return{ok:false,net:true,error:"No internet just now. Please try again."}}
+  return r.code=="server"?{...r,net:true}:r}
+/* Google refuses calls when more than 30 arrive at one moment. Each phone then waits a random, growing time and asks again. */
+async function patient(q,n=5,say){let r;for(let i=0;i<n;i++){r=await call(q);if(!r.net)return r;if(say)say(i+1);await wait(pause(i))}return r}
+const pause=i=>700+Math.random()*Math.min(10000,1800*(i+1));
+/* The paper travels locked (AES-GCM). The office page locks it at upload; Start sends the key. */
+const b64=u=>{let s="";for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)},un64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function seal(b){const raw=crypto.getRandomValues(new Uint8Array(32)),iv=crypto.getRandomValues(new Uint8Array(12)),k=await crypto.subtle.importKey("raw",raw,"AES-GCM",false,["encrypt"]);
+  const c=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},k,new TextEncoder().encode(JSON.stringify(b.questions))));const{questions,...rest}=b;return{...rest,count:questions.length,locked:b64(iv)+"."+b64(c),lock:b64(raw)}}
+async function unseal(t,lock){const[i,c]=t.split("."),k=await crypto.subtle.importKey("raw",un64(lock),"AES-GCM",false,["decrypt"]);return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:un64(i)},k,un64(c))))}
+/* Load the locked paper in the background, as soon as the student signs in. */
+const loading={};function fetchPaper(code){const have=LS.get("x:"+code);if(have)return Promise.resolve(have);return loading[code]??=patient({action:"paper",token:me.token,test:code},30).then(r=>{delete loading[code];if(r.ok){LS.set("x:"+code,r.paper);return r.paper}return null})}
+function ask(html,yes,no="Cancel"){return new Promise(ok=>{dlg.className="";dlg.innerHTML=html+`<div class="row">${no?`<button data-v="">${no}</button>`:""}<button class="main" data-v="1">${yes}</button></div>`;
+  dlg.onclick=e=>{const b=e.target.closest("[data-v]");if(b){const v=!!b.dataset.v;const f={};dlg.querySelectorAll("[name]").forEach(x=>f[x.name]=x.value);dlg.close();ok(v&&(Object.keys(f).length?f:true))}};dlg.oncancel=()=>ok(false);dlg.showModal()})}
+const tell=t=>ask(`<p>${esc(t)}</p>`,"OK","");
+const head=(t,out)=>note+`<div class="top"><img src="${logo}" alt="MAX Classes"><span class="sp"></span><span>${t}</span><button class="link" id="out">Sign out</button></div>`;
+
+/* ---------- sign-in ---------- */
+function login(office,msg=""){clearInterval(tick);clearInterval(sync);X=null;
+  app.innerHTML=note+`<section id="login"><form><img class="logo" src="${logo}" alt="MAX Classes"><h1>${office?"Office sign-in":"CBT Practice Test"}</h1>
+  ${office?"":`<label for="roll">Roll number</label><input id="roll" inputmode="numeric" autocomplete="username" required>`}<label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" autocapitalize="none" required>
+  <p class="err" role="alert">${esc(msg)}</p><button class="main">Sign in</button><p style="text-align:center"><button type="button" class="link" id="sw">${office?"Student sign-in":"Office"}</button></p>
+  ${demo?`<p style="text-align:center;font-size:14px">Try student roll 101, password demo101<br>Office password: office-demo</p>`:""}</form></section>`;
+  $("#sw").onclick=()=>login(!office);
+  $("form").onsubmit=async e=>{e.preventDefault();const b=$("button.main"),er=$(".err");b.disabled=true;er.textContent="Checking…";
+    const r=await patient(office?{action:"office",password:$("#pw").value}:{action:"login",roll:$("#roll").value,password:$("#pw").value},20,n=>er.textContent=`Busy, or no internet. Trying again by itself (${n}).`);
+    if(!r.ok){b.disabled=false;er.textContent=r.error;return}
+    if(office){boss=r.token;bossData=r;officeView("students")}else{me={token:r.token,roll:r.roll,name:r.name};LS.set("me",me);home(r)}}}
+function signedOut(){LS.del("me");me=null;login(false,"Please sign in again. Your answers are safe on this phone.")}
+
+/* ---------- student home ---------- */
+async function home(r){clearInterval(tick);clearInterval(sync);X=null;
+  if(!r){app.innerHTML=head(esc(me.name))+`<div class="wrap"><p>Loading…</p></div>`;$("#out").onclick=leave;r=await patient({action:"home",token:me.token},(LS.get("open:"+me.roll)||[]).length?3:20)}
+  if(r.code=="auth")return signedOut();
+  const left=r.ok?r.tests:(LS.get("open:"+me.roll)||[]);
+  for(const t of left){const s=LS.get(key(t.code));if(s&&s.pending)return send(t.code)}
+  if(!r.ok&&left.length)return begin(left[0].code);
+  if(r.ok)LS.set("open:"+me.roll,r.tests.filter(t=>t.state=="started").map(t=>({code:t.code})));
+  app.innerHTML=head(esc(me.name))+`<div class="wrap"><h1>Your tests</h1>${!r.ok?`<p class="err">${esc(r.error)}</p><button id="again">Try again</button>`:r.tests.map(t=>{const early=t.opens>r.now;
+    return`<div class="test"><div><h3>${esc(t.name)}</h3><span class="mut">${t.total} questions, ${t.minutes} minutes${t.state=="new"&&early?`. Opens ${when(t.opens)}`:""}${t.state=="done"&&!t.shown?". "+(t.releaseAt?`Result on ${when(t.releaseAt)}`:"Submitted. The office will open the result"):""}</span></div>
+    ${t.state=="done"?`<button data-r="${esc(t.code)}" ${t.shown?"":"disabled"}>See result</button>`:`<button class="main" data-t="${esc(t.code)}" data-s="${t.state}" ${early&&t.state=="new"?`disabled data-open="${t.opens-r.now}"`:""}>${t.state=="started"?"Continue test":"Start test"}</button>`}</div>`}).join("")||"<p>No test is open for you now.</p>"}</div>`;
+  $("#out").onclick=leave;if($("#again"))$("#again").onclick=()=>home();
+  app.querySelectorAll("[data-r]").forEach(b=>b.onclick=async()=>{b.disabled=true;const x=await patient({action:"result",token:me.token,test:b.dataset.r},15);x.ok?result(x.result):(b.disabled=false,tell(x.error))});
+  const got=performance.now(),soon=[...app.querySelectorAll("[data-open]")];
+  if(soon.length)tick=setInterval(()=>soon.forEach(b=>{const s=Math.ceil((b.dataset.open-(performance.now()-got))/1000);b.disabled=s>0;b.textContent=s>0?(s<3600?`Starts in ${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`:"Start test"):"Start test"}),500);
+  app.querySelectorAll("[data-t]").forEach(b=>setTimeout(()=>me&&fetchPaper(b.dataset.t),soon.includes(b)?Math.random()*15000:0));
+  app.querySelectorAll("[data-t]").forEach(b=>b.onclick=async()=>{if(b.dataset.s=="new"&&!await ask(`<h2>Before you start</h2><ul style="padding-left:20px"><li>The clock starts now and does not stop if you close the page.</li><li>Right answer +4, wrong answer –1.</li><li>Use a plain sheet for rough work.</li><li>Charge your phone and turn on Do Not Disturb.</li><li>If the internet drops, carry on. Your answers stay on this phone.</li></ul>`,"Start test"))return;clearInterval(tick);begin(b.dataset.t)})}
+async function leave(){clearInterval(tick);LS.del("me");me=null;login()}
+
+/* ---------- exam ---------- */
+const key=c=>"a:"+c+":"+me.roll;
+async function begin(code){const saved=LS.get(key(code));
+  app.innerHTML=head(esc(me.name))+`<div class="wrap"><h1>Opening your test…</h1><p>Your clock has not started. It starts when the first question appears.</p><p class="mut" id="try">Keep this page open.</p></div>`;$("#out").remove();
+  const p=LS.get("p:"+code),say=n=>{if($("#try"))$("#try").textContent=`Many students are starting. Trying again by itself (${n}).`};
+  if(saved)$(".wrap p").textContent="Your clock is still running. Your answers are safe.";
+  const paper=p?1:await fetchPaper(code);if(!paper){await tell("The paper could not be loaded. Check your internet and try again. Your clock has not started.");return home()}
+  const r=await patient({action:"start",token:me.token,test:code,dev,first:!saved},saved&&p?3:40,say);
+  if(r.code=="auth")return signedOut();
+  if(!r.ok&&!(r.net&&saved&&p)){await tell(r.error);return home()}
+  let qs=p&&p.q;if(r.ok&&!qs)try{qs=await unseal(paper,r.lock)}catch{LS.del("x:"+code);const again=await fetchPaper(code);try{qs=await unseal(again,r.lock)}catch{await tell("The paper did not open. Press Start again, or tell your teacher.");return home()}} /* the office replaced the paper after this phone loaded it */
+  const T=r.ok?{code,name:r.name,sections:r.sections,total:r.total,q:qs,off:r.now-Date.now(),ends:r.ends,started:r.started}:{...p,off:saved.off,ends:saved.ends};
+  if(r.ok){LS.set("p:"+code,T);LS.del("x:"+code)}
+  LS.set("open:"+me.roll,[{code}]);
+  /* Which answers are newer? This phone's, unless the server holds some that this phone never sent: then another phone carried on. */
+  const same=saved&&saved.ans.length==T.total&&(!r.ok||(!saved.started||saved.started==r.started)&&(!/[1-4]/.test(r.ans)||r.ans==saved.srv||r.ans==saved.tried||r.ans==saved.ans));
+  X={T,ans:same?saved.ans:r.ans,mark:same?saved.mark:r.marked,seen:same?saved.seen:"0".repeat(T.total),cur:same?saved.cur:0,srv:r.ok?r.ans:saved.srv,tried:same?saved.tried:"",dirty:true};
+  let base=Date.now()+T.off,p0=performance.now(),d0=Date.now();X.now=()=>base+Math.max(performance.now()-p0,Math.min(Date.now()-d0,2e7));X.srvAt=r.ok?{t:r.now,p:performance.now()}:null;X.set=t=>{base=t;p0=performance.now();d0=Date.now();T.off=t-d0;X.srvAt={t,p:p0}};
+  try{navigator.wakeLock&&navigator.wakeLock.request("screen").catch(()=>{})}catch{}
+  draw();keep();clock();tick=setInterval(clock,500);sync=setInterval(push,150000+Math.random()*60000)}
+const put=(s,i,c)=>s.slice(0,i)+c+s.slice(i+1);
+function keep(pending){X.dirty=true;LS.set(key(X.T.code),{ans:X.ans,mark:X.mark,seen:X.seen,cur:X.cur,ends:X.T.ends,off:X.T.off,started:X.T.started,srv:X.srv,tried:X.tried,pending:!!pending})}
+async function push(){if(!X||!X.dirty||X.busy)return;const x=X;x.dirty=false;x.busy=true;x.tried=x.ans;keep();x.dirty=false;const sent=x.ans,r=await call({action:"save",token:me.token,test:x.T.code,ans:sent,marked:x.mark,dev});
+  x.busy=false;if(X!==x)return;if(r.code=="moved")return moved(x.T.code);if(r.code=="auth"){return signedOut()}
+  if(!r.ok)x.dirty=true;else if(r.now){x.srv=sent;const d=x.dirty;x.set(r.now);keep();x.dirty=d}x.net=!r.ok;if($("#net"))$("#net").textContent=r.ok?"":"Offline. Answers safe on phone"}
+/* A call, another app or the lock screen: send what is there now, in case the student cannot come back. */
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState=="hidden"&&X&&Date.now()-(X.hid||0)>30000){X.hid=Date.now();push()}});
+async function moved(code){clearInterval(tick);clearInterval(sync);X=null;app.onclick=null;if(dlg.open)dlg.close();app.innerHTML=head(esc(me.name))+`<div class="wrap"><h1>Open on another phone</h1><p>This test was opened with your roll number on another phone or page, so this one has stopped. Your clock is still running.</p><p><button class="main" id="here">Continue on this phone</button></p><p class="mut">If this was not you, tell your teacher.</p></div>`;
+  $("#out").onclick=leave;$("#here").onclick=()=>{const s=LS.get(key(code));if(s)LS.set(key(code),{...s,pending:false});begin(code)}}
+function clock(){if(!X)return;const ms=X.T.ends-X.now(),s=Math.max(0,Math.ceil(ms/1000)),c=$("#clock");
+  c.textContent=[s/3600,s/60%60,s%60].map(v=>String(Math.floor(v)).padStart(2,"0")).join(":");c.classList.toggle("low",s<300);if(s<=0)timeUp()}
+/* A phone clock that was changed must not end the test early: ask the server for the time before sending. */
+async function timeUp(){const x=X;if(x.up)return;x.up=true;const real=x.T.ends-(x.srvAt?x.srvAt.t+performance.now()-x.srvAt.p:0);
+  if(!demo&&x.srvAt&&real>5000){const r=await call({action:"save",token:me.token,test:x.T.code,ans:x.ans,marked:x.mark,dev});if(X!==x)return;if(r.code=="moved")return moved(x.T.code);
+    if(r.ok&&r.now&&x.T.ends-r.now>1500){x.srv=x.ans;x.set(r.now);keep();x.up=false;return}
+    if(r.net){$("#net").textContent="Checking the time. Carry on";setTimeout(()=>{x.up=false},10000);return}}
+  dlg.open&&dlg.close();submit(true)}
+const state=i=>X.mark[i]=="1"?(X.ans[i]!="0"?4:3):X.ans[i]!="0"?2:X.seen[i]=="1"?1:0,sec=i=>X.T.sections.find(s=>i+1>=s.from&&i+1<=s.to);
+function draw(){X.seen=put(X.seen,X.cur,"1");
+  app.innerHTML=`<section id="exam"><div class="top"><img src="${logo}" alt="MAX Classes"><span class="sp" id="net">${demo?"Preview":""}</span><span id="clock" role="timer"></span><button class="main" id="fin">Submit</button></div>
+  <nav class="subs">${X.T.sections.map(s=>`<button data-go="${s.from-1}">${esc(s.n)}</button>`).join("")}</nav><div id="q"></div>
+  <div class="bar"><button class="palb" aria-label="Open question list">All Qs</button><button class="cl">Clear</button><button class="mk">Mark for Review</button><button class="sv">Save &amp; Next</button></div><aside id="pal"></aside><div id="shade"></div></section>`;
+  $("#fin").onclick=review;$(".palb").onclick=()=>$("#pal").classList.add("open");$("#shade").onclick=()=>$("#pal").classList.remove("open");
+  app.onclick=e=>{const g=e.target.closest("[data-go]"),o=e.target.closest("[data-o]"),z=e.target.closest(".fig");if(!X)return;if(g)go(+g.dataset.go);if(o){X.ans=put(X.ans,X.cur,o.dataset.o);keep();question(1)}if(z)zoom(z.querySelector("img").src);if(e.target.closest(".palc"))$("#pal").classList.remove("open")};
+  $(".cl").onclick=()=>{X.ans=put(X.ans,X.cur,"0");X.mark=put(X.mark,X.cur,"0");keep();question(1)};
+  $(".mk").onclick=()=>{X.mark=put(X.mark,X.cur,"1");go(X.cur+1)};$(".sv").onclick=()=>{X.mark=put(X.mark,X.cur,"0");go(X.cur+1)};question()}
+function go(i){if(i>=X.T.total){i=X.T.total-1;tell("This is the last question. Use All Qs to go back, or press Submit.")}X.cur=i;X.seen=put(X.seen,i,"1");keep();$("#pal").classList.remove("open");question()}
+function question(stay){const i=X.cur,q=X.T.q[i],s=sec(i),R=["I","II","III","IV"],el=$("#q"),y=el.scrollTop;
+  el.innerHTML=`<div class="qh"><b>Question ${i+1}</b><span class="mut">+4, –1</span></div>`+q.b.map(b=>b.t=="p"?`<p>${rich(b.x)}</p>`:b.t=="m"?`<table><tr><th colspan="2">List-I</th><th colspan="2">List-II</th></tr>${b.a.map((a,k)=>`<tr><td>${"ABCD"[k]}.</td><td>${rich(a)}</td><td>${R[k]}.</td><td>${rich(b.b[k])}</td></tr>`).join("")}</table>`
+    :b.t=="t"?`<table>${b.r.map((r,k)=>`<tr>${r.map((c,j)=>k&&j?`<td>${rich(c)}</td>`:`<th>${rich(c)}</th>`).join("")}</tr>`).join("")}</table>`:/^data:image\//.test(b.s)?`<button class="fig" aria-label="Enlarge the figure"><img src="${esc(b.s)}" alt="Figure for question ${i+1}"><small>Tap to enlarge${b.c?". "+esc(b.c):""}</small></button>`:"").join("")
+    +`<div role="radiogroup" aria-label="Options">${q.o.map((o,k)=>`<button class="opt" role="radio" aria-checked="${X.ans[i]==k+1}" data-o="${k+1}"><i class="r"></i><b>(${k+1})</b><span>${rich(o)}</span></button>`).join("")}</div>`;
+  el.scrollTop=stay?y:0;app.querySelectorAll(".subs button").forEach((b,k)=>{const on=X.T.sections[k]===s;b.classList.toggle("on",on);if(on&&!stay)b.scrollIntoView({block:"nearest",inline:"nearest"})});
+  const c=[0,0,0,0,0];for(let k=0;k<X.T.total;k++)c[state(k)]++;const L=[["Answered",2],["Not answered",1],["Not visited",0],["Marked",3],["Answered and marked",4]];
+  $("#pal").innerHTML=`<div class="leg">${L.map(([t,k])=>`<span><i class="n s${k}" style="font-style:normal">${c[k]}</i>${t}</span>`).join("")}</div><div class="qh"><b>${esc(s.n)}</b><button class="palc">Close</button></div><div class="nums">${Array.from({length:s.to-s.from+1},(_,k)=>{const j=s.from-1+k,st=state(j);return`<button class="n s${st}${j==i?" cur":""}" data-go="${j}" aria-label="Question ${j+1}, ${L.find(l=>l[1]==st)[0]}">${j+1}</button>`}).join("")}</div>`}
+function zoom(src){dlg.className="big";dlg.innerHTML=`<div class="row"><button class="dark">Close</button></div><img alt="Enlarged figure">`;dlg.querySelector("img").src=src;dlg.onclick=e=>{if(e.target.closest("button"))dlg.close()};dlg.oncancel=null;dlg.showModal()}
+async function review(){const rows=X.T.sections.map(s=>{let a=0,m=0;for(let i=s.from-1;i<s.to;i++){a+=X.ans[i]!="0";m+=X.mark[i]=="1"}return`<tr><td>${esc(s.n)}</td><td>${a}</td><td>${s.to-s.from+1-a}</td><td>${m}</td></tr>`}).join("");
+  if(await ask(`<h2>Submit your test?</h2><table><tr><th>Subject</th><th>Answered</th><th>Blank</th><th>Marked</th></tr>${rows}</table><p>Questions you answered and marked will also be checked. You cannot come back after you submit.</p>`,"Submit test","Go back"))submit()}
+function submit(all){if(!X)return;keep(true);const c=X.T.code;clearInterval(tick);clearInterval(sync);X=null;app.onclick=null;send(c,all)}
+async function send(code,all){app.innerHTML=note+`<div class="wrap" style="text-align:center;padding-top:80px"><h1>Sending your answers…</h1><p>They are safe on this phone. Keep this page open until you see that they are sent.</p><p class="mut" id="try"></p></div>`;
+  if(all&&!demo)await wait(Math.random()*15000); /* time is up for everyone at one moment: spread the sending */
+  for(let n=1;;n++){const s=LS.get(key(code));if(!s)return home();const r=await call({action:"submit",token:me.token,test:code,ans:s.ans,marked:s.mark,dev});
+    if(r.ok){LS.del(key(code));LS.del("p:"+code);LS.set("open:"+me.roll,[]);return result(r.result)}
+    if(r.code=="auth")return signedOut();
+    if(r.code=="moved")return moved(code);
+    if(!r.net){await tell(r.error+" Show this screen to your teacher.");}
+    if($("#try"))$("#try").textContent=`Still sending. Trying again by itself (${n}).`;
+    if(n==8)$("#try").insertAdjacentHTML("afterend",`<p>If this takes long, take a screenshot of these answers and show your teacher.</p><p style="font:14px/1.7 monospace;text-align:left;word-break:break-word">Roll ${esc(me.roll)}, ${esc(code)}<br>${[...s.ans].map((v,i)=>`${i+1}:${v=="0"?"–":v}`).join(" ")}</p>`);await wait(pause(n-1))}}
+function result(r){app.innerHTML=head(esc(me.name))+`<div class="wrap">${!r.ready?`<h1>Answers sent</h1><p>${esc(r.name)} is submitted. ${r.at?`Your result opens on <b>${when(r.at)}</b>. Sign in again after that.`:"The office will open the result."}</p>`
+  :`<div class="score">${esc(r.name)}<strong>${r.score}</strong>out of ${r.max}</div><p>${r.correct} right, ${r.wrong} wrong, ${r.blank} not attempted.</p><table><tr><th>Subject</th><th>Marks</th><th>Right</th><th>Wrong</th><th>Blank</th></tr>${r.subjects.map(s=>`<tr><td>${esc(s.n)}</td><td><b>${s.score}</b> / ${s.max}</td><td>${s.c}</td><td>${s.w}</td><td>${s.b}</td></tr>`).join("")}</table>`}<p><button id="hm">Your tests</button></p></div>`;$("#out").onclick=leave;$("#hm").onclick=()=>home()}
+
+/* ---------- office ---------- */
+async function office(q,btn){if(btn)btn.disabled=true;const r=await patient({...q,token:boss},3);if(btn)btn.disabled=false;if(r.code=="auth"){login(true,r.error);return null}if(!r.ok){tell(r.error);return null}if(r.students)bossData=r;return r}
+/* 200 made-up students on the real system: all sign in, load a paper as big as a real one, start, save and submit together. */
+async function check(btn,N=200){const out=$("#chko"),L=[],show=t=>{out.textContent=[...L,t].join("\n")};btn.disabled=true;let busy=0;
+  const key=Array.from({length:180},()=>1+Math.floor(Math.random()*4)).join(""),raw=new Uint8Array(480000);for(let i=0;i<raw.length;i+=60000)crypto.getRandomValues(raw.subarray(i,i+60000));
+  show("Making 200 students…");const c=await office({action:"checkStart",n:N,test:{format:"maxtest1",code:"LOADTEST",name:"LOADTEST",minutes:30,count:180,key,locked:"AA."+b64(raw),lock:"AA",sections:[{n:"All",from:1,to:180}]}});
+  if(!c){out.textContent="";btn.disabled=false;return}
+  const step=async(name,spread,f)=>{const t=[];let done=0,lost=0,again=0;await Promise.all(c.students.map(async s=>{if(s.bad)return;await wait(Math.random()*spread);const a=performance.now(),r=await patient(f(s),40,()=>{again++});done++;if(r.ok)t.push((performance.now()-a)/1000);else{lost++;s.bad=r.error}s.r=r;show(`${name}: ${done} of ${N}`)}));t.sort((x,y)=>x-y);
+    const p=x=>t.length?Math.ceil(t[Math.min(t.length-1,Math.floor(t.length*x))]):"-";L.push(`${name}: ${t.length} of ${N} done. Half within ${p(.5)} s, slowest ${p(1)} s. ${again} repeats.`);show("")};
+  await step("Sign in",5000,s=>({action:"login",roll:s.roll,password:s.password}));c.students.forEach(s=>{if(!s.bad)s.token=s.r.token});
+  await step("Load paper",15000,s=>({action:"paper",token:s.token,test:"LOADTEST"}));if(c.students.some(s=>s.r.ok&&s.r.paper.length!=b64(raw).length+3))L.push("A paper arrived damaged.");
+  await step("Start",3000,s=>({action:"start",token:s.token,test:"LOADTEST",dev:"d"+s.roll,first:true}));
+  const ans=()=>Array.from({length:180},()=>Math.floor(Math.random()*5)).join("");
+  await step("Save",30000,s=>({action:"save",token:s.token,test:"LOADTEST",dev:"d"+s.roll,ans:ans()}));
+  await step("Submit",15000,s=>({action:"submit",token:s.token,test:"LOADTEST",dev:"d"+s.roll,ans:s.ans=ans()}));
+  show("Checking the sheet…");const e=await office({action:"checkEnd"});let right=0;if(e)for(const s of c.students){const g=e.got.find(x=>x.roll==s.roll);if(g&&g.ans==s.ans&&g.score==[...s.ans].reduce((n,v,i)=>n+(v=="0"?0:v==key[i]?4:-1),0))right++}
+  L.push(`Answers and marks right in the sheet: ${right} of ${N}.`,right==N?"PASSED":"NOT PASSED. Send this text to Claude.");show("");btn.disabled=false}
+const LINK="https://www.maxclasses.com/cbt/",newPw=()=>Array.from(crypto.getRandomValues(new Uint8Array(6)),n=>"abcdefghjkmnpqrstuvwxyz23456789"[n%31]).join("");
+const local=t=>{if(!t)return"";const d=new Date(t);return new Date(t-d.getTimezoneOffset()*60000).toISOString().slice(0,16)};
+function officeView(tab){const d=bossData;app.onclick=null;
+  app.innerHTML=head("Office")+`<div class="wrap"><div class="tabs">${[["students","Students"],["tests","Tests"],["results","Results"]].map(([k,t])=>`<button data-k="${k}" class="${k==tab?"on":""}">${t}</button>`).join("")}</div><div id="pane"></div></div>`;
+  $("#out").onclick=()=>{boss=null;bossData=null;login(true)};app.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>officeView(b.dataset.k));const P=$("#pane");
+  if(tab=="students"){P.innerHTML=`<h2>Students: ${d.students.length} </h2><label for="bulk">Add students, one on each line: roll number, name, batch, password</label><textarea id="bulk" rows="4" placeholder="101, Student name, Dropper"></textarea><p class="mut">Leave the password out and the portal makes one.</p><div class="row"><button class="main" id="add">Add students</button><button id="cp">Copy list with passwords</button><button id="cm">Copy all messages</button></div><p class="mut">The login ID is the roll number. Student link: <b>${esc(LINK)}</b> <button class="link" id="lk">Copy link</button></p>
+    <div class="scroll" style="margin-top:16px"><table><tr><th>Roll</th><th>Name</th><th>Batch</th><th>Password</th><th></th></tr>${d.students.sort((a,b)=>a.roll-b.roll).map(s=>`<tr><td>${esc(s.roll)}</td><td>${esc(s.name)}</td><td>${esc(s.batch)}</td><td>${esc(s.password)}</td><td><div class="row" style="flex-wrap:nowrap"><button data-m="${esc(s.roll)}">Copy message</button><button data-p="${esc(s.roll)}">Change password</button><button class="bad" data-x="${esc(s.roll)}">Remove</button></div></td></tr>`).join("")}</table></div>`;
+    $("#add").onclick=async e=>{const rows=$("#bulk").value.split("\n").filter(l=>l.trim()).map(l=>{const p=l.split(/[,\t]/).map(x=>x.trim());return{roll:p[0],name:p[1],batch:p[2],password:p[3]}});if(!rows.length)return;const r=await office({action:"addStudents",rows},e.target);if(r){officeView(tab);tell(`${r.added} added.${r.skipped.length?" Not added: "+r.skipped.join(", "):""}`)}};
+    const msg=s=>`MAX Classes CBT practice test\n${s.name}\nLink: ${LINK}\nLogin ID (roll number): ${s.roll}\nPassword: ${s.password}\nDo not share your password.`,by=r=>d.students.find(s=>s.roll==r);
+    $("#lk").onclick=()=>copy(LINK,"Link copied. You can send it to students.");$("#cm").onclick=()=>copy(d.students.map(msg).join("\n\n----------\n\n"),"All messages copied. Send each student only their own message.");
+    P.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>copy(msg(by(b.dataset.m)),"Message copied. Paste it in this student's WhatsApp chat."));
+    P.querySelectorAll("[data-p]").forEach(b=>b.onclick=async()=>{const s=by(b.dataset.p),v=await ask(`<h2>Change password</h2><p>${esc(s.name)}, roll ${esc(s.roll)}</p><label>New password (4 or more letters and numbers)</label><input name="pw" autocomplete="off" autocapitalize="none" value="${newPw()}">`,"Save password");if(!v)return;
+      const pw=v.pw.trim();if(!/^[A-Za-z0-9]{4,30}$/.test(pw))return tell("Not changed. Use 4 or more letters and numbers, without spaces.");
+      if(!await office({action:"removeStudent",roll:s.roll},b))return;const r=await office({action:"addStudents",rows:[{...s,password:pw}]},b); /* taken out and put back in one go; answers and results stay with the roll number */
+      if(!r)return tell(`The password was not saved and roll ${s.roll} is off the list now. Add this line again: ${s.roll}, ${s.name}, ${s.batch}, ${pw}`);officeView(tab);const now=r.students.find(x=>x.roll==s.roll);
+      tell(now&&now.password==pw?`Password changed for ${s.name}. New password: ${pw}`:"The password did not change. Please try again.")});
+    $("#cp").onclick=()=>copy(d.students.map(s=>[s.roll,s.name,s.batch,s.password].join("\t")).join("\n"));
+    P.querySelectorAll("[data-x]").forEach(b=>b.onclick=async()=>{if(await ask(`<p>Remove roll ${esc(b.dataset.x)}? Their past results stay in the Google Sheet.</p>`,"Remove")&&await office({action:"removeStudent",roll:b.dataset.x},b))officeView(tab)})}
+  if(tab=="tests"){P.innerHTML=`<h2>Tests</h2><label for="file">Add a test file made by Claude</label><input id="file" type="file" accept=".json">${d.tests.map(t=>`<form class="test" data-c="${esc(t.code)}"><div style="flex-basis:100%"><h3>${esc(t.name)}</h3><span class="mut">${t.total} questions. Taken by ${t.taken}. ${t.live?"<b>Live now</b>":"Hidden from students"}</span></div>
+    <div class="grid" style="flex:1 1 100%"><div><label>Show to students</label><select name="live"><option value="">Hidden</option><option value="1" ${t.live?"selected":""}>Live</option></select></div><div><label>Opens at (blank: now)</label><input type="datetime-local" name="opens" value="${local(t.opens)}"></div><div><label>Minutes</label><input name="minutes" type="number" min="1" max="300" value="${t.minutes}"></div>
+    <div><label>Result</label><select name="release"><option value="held" ${t.release=="held"?"selected":""}>Keep closed</option><option value="time" ${t.release=="time"?"selected":""}>At a fixed time</option><option value="now" ${t.release=="now"?"selected":""}>As soon as they submit</option></select></div><div><label>Result time</label><input type="datetime-local" name="releaseAt" value="${local(t.releaseAt)}"></div></div><button class="main">Save</button></form>`).join("")||"<p>No tests yet.</p>"}<h2>Check with 200 made-up students</h2><p>Run this on the computer before test day, when no student is writing a test. It takes about 5 minutes and about 150 MB of internet. Keep this page open.</p><button id="chk">Start the check</button><pre id="chko" style="white-space:pre-wrap;font:inherit"></pre>`;
+    $("#chk").onclick=e=>check(e.target);
+    $("#file").onchange=async e=>{const f=e.target.files[0];if(!f)return;let b;try{b=JSON.parse(await f.text());if(b.format!="maxtest1"||b.questions.length!=b.key.length||b.questions.some(q=>q.o.length!=4))throw 0}catch{return tell("This is not a MAX test file, or it is damaged.")}const r=await office({action:"upload",test:await seal(b)},e.target);if(r){officeView(tab);tell(`${b.name} is added and hidden. Set it to Live when you are ready.`)}};
+    P.querySelectorAll("form").forEach(f=>f.onsubmit=async e=>{e.preventDefault();const g=n=>f.elements[n].value,ms=v=>v?new Date(v).getTime():0;if(await office({action:"setTest",test:f.dataset.c,live:!!g("live"),opens:ms(g("opens")),minutes:g("minutes"),release:g("release"),releaseAt:ms(g("releaseAt"))},f.querySelector("button"))){officeView(tab);tell("Saved.")}})}
+  if(tab=="results"){P.innerHTML=`<h2>Results</h2><div class="row">${d.tests.map(t=>`<button data-c="${esc(t.code)}">${esc(t.name)}</button>`).join("")||"No tests yet."}</div><div id="res"></div>`;
+    P.querySelectorAll("[data-c]").forEach(b=>b.onclick=async()=>{const r=await office({action:"results",test:b.dataset.c},b);r&&results(r)})}}
+function results(r){const H=r.done[0]?r.done[0].subjects.map(s=>s.n):[];
+  $("#res").innerHTML=`<h3 style="margin-top:20px">${esc(r.name)}: ${r.done.length} submitted, ${r.going.length} still writing</h3>
+  <div class="row"><button id="csv">Copy ranked list</button><button id="rep">Fill the Reports tab</button><button id="ref">Refresh</button></div>
+  <div class="scroll" style="margin-top:12px"><table><tr><th>Rank</th><th>Roll</th><th>Name</th><th>Marks / ${r.max}</th>${H.map(h=>`<th>${esc(h)}</th>`).join("")}<th>Right</th><th>Wrong</th><th>Blank</th><th>Note</th><th></th></tr>
+  ${r.done.map(a=>`<tr><td>${a.rank}</td><td>${esc(a.roll)}</td><td>${esc(a.name)}</td><td><b>${a.score}</b></td>${a.subjects.map(s=>`<td>${s.score}</td>`).join("")}<td>${a.correct}</td><td>${a.wrong}</td><td>${a.blank}</td><td>${a.auto?"Closed by time, last saved answers":a.late?a.late+" min late":""}</td><td><button data-o="${esc(a.roll)}">Allow again</button></td></tr>`).join("")}</table></div>
+  ${r.going.length?`<h3 style="margin-top:20px">Still writing</h3><table><tr><th>Roll</th><th>Name</th><th>Answered</th><th>Ends</th></tr>${r.going.map(g=>`<tr><td>${esc(g.roll)}</td><td>${esc(g.name)}</td><td>${g.answered}</td><td>${when(g.ends)}</td></tr>`).join("")}</table>`:""}`;
+  $("#csv").onclick=()=>copy([["Rank","Roll No","Name",...H,"Total","Out of","Right","Wrong","Blank"],...r.done.map(a=>[a.rank,a.roll,a.name,...a.subjects.map(s=>s.score),a.score,r.max,a.correct,a.wrong,a.blank])].map(x=>x.join("\t")).join("\n"));
+  $("#rep").onclick=async e=>{const x=await office({action:"reports",test:r.code},e.target);x&&tell(`${x.count} results are in the Reports tab of the Google Sheet. Download that sheet as Excel and give it to Claude for the full result list.`)};
+  $("#ref").onclick=async e=>{const x=await office({action:"results",test:r.code},e.target);x&&results(x)};
+  $("#res").querySelectorAll("[data-o]").forEach(b=>b.onclick=async()=>{if(!await ask(`<p>Let roll ${esc(b.dataset.o)} take this test again from the start? The old attempt stays in the Google Sheet.</p>`,"Allow again"))return;const x=await office({action:"reopen",test:r.code,roll:b.dataset.o},b);x&&results(x)})}
+async function copy(t,say="Copied. Paste it in Google Sheets or Excel."){try{await navigator.clipboard.writeText(t);tell(say)}catch{ask(`<p>Select and copy this list:</p><textarea rows="8" readonly>${esc(t)}</textarea>`,"Done","")}}
+
+addEventListener("beforeunload",e=>{if(X&&!demo)e.preventDefault()});addEventListener("online",()=>push());document.addEventListener("visibilitychange",()=>{if(document.hidden)push()});
+if(demo)demo.seed(seal).then(()=>login());else me?home():login()
+}
+</script></body></html>
